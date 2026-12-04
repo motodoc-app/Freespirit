@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Free Spirit – Alkoholittomat viinit, kuohuviinit ja spiritit | Sama ilta. Parempi aamu.</title>
+<title>Free Spirit 0 % – Alkoholittomat viinit, kuohuviinit ja spiritit | Alkoholiton. Anteeksipyytelemättä.</title>
 <meta name="description" content="Pohjoismaiden suurin valikoima laadukkaita alkoholittomia viinejä, kuohuviinejä ja spiritejä. Yli 50 000 tyytyväistä asiakasta. Ilmainen toimitus yli 50 €.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#152c2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/night.webp">
-<link rel="preload" as="image" href="assets/morning.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,6 +29,8 @@
   <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2.75 6.75h11v9.5h-11zM13.75 9.75h4l3.5 3.5v3h-7.5M6.5 18.75a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Zm11 0a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Z"/></symbol>
   <symbol id="i-cloche" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 17.25h18M4.5 17.25a7.5 7.5 0 0 1 15 0M12 9.75V7.5m-1.5 0h3"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3 4.5 6v5.25c0 4.5 3.2 8.25 7.5 9.75 4.3-1.5 7.5-5.25 7.5-9.75V6L12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="m8.75 12 2.25 2.25 4.25-4.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 11.25a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Zm-6 9a6 6 0 0 1 12 0m1.5-9a3 3 0 1 0 0-6m2.25 15a5.25 5.25 0 0 0-3-4.75"/></symbol>
 </svg>
 
@@ -54,7 +55,7 @@
         <li><a href="#loyda">Löydä juomasi</a></li>
         <li><a href="#paketit">Paketit</a></li>
         <li><a href="#lahjat" class="hot">Joululahjat</a></li>
-        <li><a href="#maistelut">Maistelut</a></li>
+        <li><a href="#tarina">Tarinamme</a></li>
       </ul>
     </nav>
     <div class="header-tools">
@@ -99,26 +100,74 @@
 
 <main id="main">
 
-<!-- HERO: Nike-style split story. Night → morning. -->
-<section class="hero" id="hero" aria-label="Sama ilta. Parempi aamu.">
-  <div class="hero-split">
-    <div class="hero-pane">
-      <span class="hero-stamp"><span class="dot"></span>Lauantai 23.40</span>
+<!-- HERO: Nike-style slideshow. One emotion per slide, everyone has a slide. -->
+<section class="hero" id="hero" aria-roledescription="karuselli" aria-label="Free Spirit 0 %">
+  <div class="slides" id="slides">
+    <article class="slide is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 6" style="--pos:50% 45%;--mpos:46% 50%">
       <img src="assets/night.webp" alt="Ystävät kohottavat maljan illallispöydässä" fetchpriority="high">
-    </div>
-    <div class="hero-pane">
-      <span class="hero-stamp"><span class="dot"></span>Sunnuntai 07.15</span>
-      <img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa kallioilla meren rannalla" fetchpriority="high">
-    </div>
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Free Spirit</span></p>
+        <h1 class="display slide-h">Alkoholiton.<br>Anteeksipyytelemättä.</h1>
+        <p class="slide-sub">Pohjoismaiden suurin valikoima premium-tason alkoholittomia viinejä, kuohuviinejä ja spiritejä. Koko maku. Ei kompromisseja.</p>
+        <div class="slide-ctas"><a href="#suosituimmat" class="btn btn-light">Osta suosikit</a><a href="#tarina" class="btn btn-ghost-light">Mitä edustamme</a></div>
+      </div>
+    </article>
+    <article class="slide" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 6" style="--pos:50% 50%;--mpos:74% 50%">
+      <img src="assets/xmas.webp" alt="Ystävät nostavat maljan jouluisessa illallispöydässä" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Sober Santa™ Holiday Shop</span></p>
+        <h2 class="display slide-h">Joulu.<br>Täysillä. 0 %.</h2>
+        <p class="slide-sub">Kuohuvaa joulupöytään, glögi-cocktailit ja lahjat, jotka muistetaan vielä tapaninpäivänä.</p>
+        <div class="slide-ctas"><a href="#lahjat" class="btn btn-light">Joululahjat</a><a href="#valikoima" class="btn btn-ghost-light" data-go="kuohuviinit">Kuohuviinit</a></div>
+      </div>
+    </article>
+    <article class="slide" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 6" style="--pos:50% 40%;--mpos:76% 40%">
+      <img src="assets/together.webp" alt="Raskaana oleva nainen nostaa maljan ystävien kanssa illallisella" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Kaikille. Aina.</span></p>
+        <h2 class="display slide-h">Kaikilla on<br>paikka pöydässä.</h2>
+        <p class="slide-sub">Odotat, ajat, treenaat – tai et vain halua. Et ole kenellekään selitystä velkaa. Sama malja kaikille.</p>
+        <div class="slide-ctas"><a href="#loyda" class="btn btn-light">Löydä juomasi</a><a href="#syyt" class="btn btn-ghost-light">Sinun syysi</a></div>
+      </div>
+    </article>
+    <article class="slide" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 6" style="--pos:50% 50%;--mpos:34% 50%">
+      <img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa kallioilla meren rannalla" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Lauantai 23.40 → Sunnuntai 07.15</span></p>
+        <h2 class="display slide-h">Sama ilta.<br>Parempi aamu.</h2>
+        <p class="slide-sub">Palkitut alkoholittomat viinit, kuohuviinit ja spiritit. Kaikki maku ja tunnelma – ei mitään, mikä seuraa huomiseen.</p>
+        <div class="slide-ctas"><a href="#suosituimmat" class="btn btn-light">Osta suosikit</a><a href="#loyda" class="btn btn-ghost-light">Löydä juomasi 30 s:ssa</a></div>
+      </div>
+    </article>
+    <article class="slide" data-i="4" role="group" aria-roledescription="dia" aria-label="5 / 6" style="--pos:50% 55%;--mpos:58% 50%">
+      <img src="assets/sauna-winter.webp" alt="Pariskunta kilistää roséekuohuviiniä talvisen järven rannalla saunan jälkeen" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Suomalaisin hetki</span></p>
+        <h2 class="display slide-h">Löylyt. Lumi.<br>Lasi kuohuvaa.</h2>
+        <p class="slide-sub">Saunan jälkeen maistuu raikas ja kupliva – ja ilta saa jatkua niin pitkään kuin haluat.</p>
+        <div class="slide-ctas"><a href="#valikoima" class="btn btn-light" data-moment="sauna">Saunan jälkeen</a><a href="#valikoima" class="btn btn-ghost-light" data-go="kuohuviinit">Kuohuviinit</a></div>
+      </div>
+    </article>
+    <article class="slide" data-i="5" role="group" aria-roledescription="dia" aria-label="6 / 6" style="--pos:50% 50%;--mpos:70% 50%">
+      <img src="assets/nye.webp" alt="Ystävät kilistävät kuohuviinilaseja ilotulitusten alla kattoterassilla" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-eyebrow"><span class="zero">0%</span><span>Uusi vuosi · Tipaton tammikuu</span></p>
+        <h2 class="display slide-h">Kilistä keskiyöllä.<br>Herää valmiina.</h2>
+        <p class="slide-sub">Uudenvuoden kuohuvat nyt – ja kun tammikuu alkaa, olet jo askeleen edellä.</p>
+        <div class="slide-ctas"><a href="#valikoima" class="btn btn-light" data-go="kuohuviinit">Uudenvuoden kuohuvat</a><a href="#paketit" class="btn btn-ghost-light">Paketit</a></div>
+      </div>
+    </article>
   </div>
-  <div class="hero-copy">
-    <h1 class="display d-xxl"><span class="hl"><span>Sama ilta.</span></span><span class="hl"><span>Parempi aamu.</span></span></h1>
-    <p class="hero-sub">Palkitut alkoholittomat viinit, kuohuviinit ja spiritit. Kaikki maku ja tunnelma – ei mitään, mikä seuraa huomiseen.</p>
-    <div class="hero-ctas">
-      <a href="#suosituimmat" class="btn btn-light">Osta suosikit</a>
-      <a href="#loyda" class="btn btn-ghost-light">Löydä juomasi 30 s:ssa</a>
+  <div class="hero-nav wrap">
+    <div class="hero-tabs" id="heroTabs" role="group" aria-label="Valitse dia">
+      <button class="hero-tab is-on" data-go-slide="0" aria-current="true"><i></i><span>Free Spirit</span></button>
+      <button class="hero-tab" data-go-slide="1"><i></i><span>Joulu</span></button>
+      <button class="hero-tab" data-go-slide="2"><i></i><span>Kaikille</span></button>
+      <button class="hero-tab" data-go-slide="3"><i></i><span>Parempi aamu</span></button>
+      <button class="hero-tab" data-go-slide="4"><i></i><span>Sauna</span></button>
+      <button class="hero-tab" data-go-slide="5"><i></i><span>Uusi vuosi</span></button>
     </div>
-    <div class="hero-proof"><span>50 000+ tyytyväistä asiakasta</span><span class="sep"></span><span>Tähtiravintoloiden suosima</span><span class="sep"></span><span>Ilmainen toimitus yli 50 €</span></div>
+    <button class="hero-pause" id="heroPause" aria-label="Pysäytä diaesitys" aria-pressed="false"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
   </div>
 </section>
 
@@ -129,6 +178,29 @@
     <div class="trust-item"><svg><use href="#i-cloche"/></svg><div><strong>Tähtiravintoloiden suosima</strong><small>Sommelierien valitsemat juomat</small></div></div>
     <div class="trust-item"><svg><use href="#i-star"/></svg><div><strong>Pohjoismaiden suurin</strong><small>laadukkaiden 0 %-juomien valikoima</small></div></div>
     <div class="trust-item"><svg><use href="#i-truck"/></svg><div><strong>Ilmainen toimitus yli 50 €</strong><small>Nopea ja edullinen toimitus</small></div></div>
+  </div>
+</section>
+
+<!-- Reasons mosaic: everyone's "why" is valid (Nike "Shop by sport", but by reason). -->
+<section class="sec reasons" id="syyt" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="sec-head reasons-head">
+      <div>
+        <p class="eyebrow">Ei selityksiä tarvita</p>
+        <h2 class="display d-l" id="h-why">Sinun syysi.<br>Sinun lasisi.</h2>
+      </div>
+      <p class="lede reasons-lede">Yhä useampi valitsee nollan. Syitä on yhtä monta kuin ihmisiä – ja jokainen niistä on hyvä.</p>
+    </div>
+    <div class="reason-grid">
+      <a class="reason r-photo" href="#valikoima" data-go="kuohuviinit"><img src="assets/expecting.webp" alt="Odottava nainen nostaa kuohuviinilasin" loading="lazy"><div class="reason-copy"><h3>Odotat.</h3><p>Kuohuvaa vauvakutsuille ja juhliin.</p></div></a>
+      <a class="reason r-aqua" href="#loyda"><div class="reason-copy"><span class="reason-k">0,0 %</span><h3>Ajat kotiin.</h3><p>Viimeinen malja. Avaimet taskussa.</p></div></a>
+      <a class="reason r-photo" href="#valikoima" data-moment="party"><img src="assets/morning.webp" alt="Juoksija auringonnousussa" loading="lazy"><div class="reason-copy"><h3>Treenaat aamulla.</h3><p>Ilta ystävien kanssa. Kilometrit aamulla.</p></div></a>
+      <a class="reason r-deep" href="#valikoima" data-moment="self"><div class="reason-copy"><span class="reason-k">23.40</span><h3>Nukut paremmin.</h3><p>Sama illallinen. Syvempi uni.</p></div></a>
+      <a class="reason r-photo" href="#paketit"><img src="assets/dinner.webp" alt="Illallispöytä ystävien kanssa" loading="lazy"><div class="reason-copy"><h3>Isännöit.</h3><p>Pullo, josta jokainen voi ottaa.</p></div></a>
+      <a class="reason r-ice" href="#valikoima" data-go="all"><div class="reason-copy"><span class="reason-k">Tammikuu</span><h3>Pidät tauon.</h3><p>Tipaton tammikuu, sober curious tai muuten vain.</p></div></a>
+      <a class="reason r-photo" href="#valikoima" data-go="viinit"><img src="assets/dark-riesling.webp" alt="Valkoviinipullo ja lasi" loading="lazy"><div class="reason-copy"><h3>Rakastat viiniä.</h3><p>Etkä tingi laadusta. Emme mekään.</p></div></a>
+      <a class="reason r-photo" href="#suosituimmat"><img src="assets/friends.webp" alt="Ystävät nauravat cocktailien äärellä" loading="lazy"><div class="reason-copy"><h3>Ei syytä.<br>Haluat vain.</h3><p>Paras syy kaikista.</p></div></a>
+    </div>
   </div>
 </section>
 
@@ -146,21 +218,6 @@
     </div>
   </div>
   <div class="rail rail-products" id="railBest"></div>
-</section>
-
-<!-- Shop by moment (Nike "Shop by sport") -->
-<section class="sec" style="padding-top:0" aria-labelledby="h-moment">
-  <div class="wrap sec-head">
-    <div>
-      <p class="eyebrow">Ostosta hetken mukaan</p>
-      <h2 class="h-sec" id="h-moment">Mikä hetki tänään?</h2>
-    </div>
-    <div class="rail-ctrl">
-      <button class="round" data-rail="railMoments" data-dir="-1" aria-label="Edellinen"><svg><use href="#i-left"/></svg></button>
-      <button class="round" data-rail="railMoments" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
-    </div>
-  </div>
-  <div class="rail rail-moments" id="railMoments"></div>
 </section>
 
 <!-- Apple spotlight: French Bloom -->
@@ -196,6 +253,46 @@
     <p style="color:#111">Avaa, kaada jäille. Puglia lasissa.</p>
     <div class="spot-ctas"><span class="btn btn-dark btn-sm" data-add="6105">Osta – 15 €</span><span class="link-apple">Lue lisää ›</span></div>
   </a>
+</section>
+
+<!-- Brand band: what Free Spirit stands for (replaces the numbers row) -->
+<section class="brand-band" id="tarina" aria-labelledby="h-brand">
+  <div class="wrap">
+    <div class="brand-top reveal">
+      <div class="brand-zero" aria-hidden="true">0%</div>
+      <div>
+        <p class="eyebrow">Mitä Free Spirit edustaa</p>
+        <h2 class="display d-xl" id="h-brand">Premium on<br>perusoikeus.</h2>
+        <p class="lede">Laadukkaat alkoholittomat juomat kuuluvat kaikille. Siksi valikoimaamme pääsevät vain premium- ja premium plus -tason tuotteet. Ei laimeita kompromisseja – ei koskaan.</p>
+      </div>
+    </div>
+    <div class="pillars reveal">
+      <div><span class="pill-n">01</span><h3>Vain premium.</h3><p>Jos se ei ole premium-tasoa, se ei pääse hyllyyn. Maku ensin, aina.</p></div>
+      <div><span class="pill-n">02</span><h3>Yksinoikeudella.</h3><p>Yksinoikeudet johtavien tuottajien palkituimpiin alkoholittomiin juomiin.</p></div>
+      <div><span class="pill-n">03</span><h3>Tähtiravintoloiden valinta.</h3><p>Samat pullot, joita huippuravintolat ja sommelierit kaatavat.</p></div>
+    </div>
+    <div class="numbers reveal">
+      <div><strong>0,0 %</strong><span>alkoholia. Täysi maku.</span></div>
+      <div><strong>50 000+</strong><span>tyytyväistä asiakasta</span></div>
+      <div><strong>#1</strong><span>Pohjoismaiden suurin laatuvalikoima</span></div>
+      <div><strong>1 h</strong><span>toimitus Helsingissä parhaimmillaan*</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by moment (Nike "Shop by sport") -->
+<section class="sec" style="padding-top:0" aria-labelledby="h-moment">
+  <div class="wrap sec-head">
+    <div>
+      <p class="eyebrow">Ostosta hetken mukaan</p>
+      <h2 class="h-sec" id="h-moment">Mikä hetki tänään?</h2>
+    </div>
+    <div class="rail-ctrl">
+      <button class="round" data-rail="railMoments" data-dir="-1" aria-label="Edellinen"><svg><use href="#i-left"/></svg></button>
+      <button class="round" data-rail="railMoments" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="rail rail-moments" id="railMoments"></div>
 </section>
 
 <!-- Drink finder quiz -->
@@ -234,7 +331,7 @@
   <div class="gift-grid">
     <div class="gift-media"><img src="assets/gift.webp" alt="Kädet sitovat rusettia lahjapakkauksen ympärille" loading="lazy"></div>
     <div class="gift-copy">
-      <p class="eyebrow" style="color:#ffb3b8">Sober Santa™ Holiday Shop</p>
+      <p class="eyebrow">Sober Santa™ Holiday Shop</p>
       <h2 class="display d-l" id="h-gift">Lahja, joka<br>muistetaan aamulla.</h2>
       <div class="countdown" id="countdown" aria-label="Aikaa jouluun"></div>
       <p class="gift-note" id="giftNote">Viime hetken lahja? Digitaalinen lahjakortti saapuu sähköpostiin 12 tunnin sisällä.</p>
@@ -273,16 +370,6 @@
     <h2 class="display d-xl" id="h-man">Kaikki tunnelma.<br>Ei mitään hintaa.</h2>
     <p class="lede">Saunan jälkeen, juhlissa, arki-illan illallisella. Free Spirit on vapautta valita – ja herätä huomenna valmiina mihin tahansa.</p>
     <a href="#loyda" class="btn btn-light">Löydä juomasi</a>
-  </div>
-</section>
-
-<!-- Numbers (Apple) -->
-<section class="sec" aria-label="Free Spirit numeroina">
-  <div class="wrap numbers reveal">
-    <div><strong>0,0 %</strong><span>alkoholia. Täysi maku.</span></div>
-    <div><strong>50 000+</strong><span>tyytyväistä asiakasta</span></div>
-    <div><strong>#1</strong><span>Pohjoismaiden suurin laatuvalikoima</span></div>
-    <div><strong>1 h</strong><span>toimitus Helsingissä parhaimmillaan*</span></div>
   </div>
 </section>
 
@@ -334,16 +421,17 @@
   </div>
 </section>
 
-<!-- Story -->
+<!-- Story: founder's own words -->
 <section class="sec" style="padding-top:0" aria-labelledby="h-story">
   <div class="wrap story">
     <img src="assets/founder.webp" alt="Free Spiritin perustaja" loading="lazy" class="reveal">
     <div class="reveal">
       <p class="eyebrow">Tarinamme</p>
       <h2 class="display d-l" id="h-story">Ylpeästi<br>alkoholiton.</h2>
-      <blockquote style="margin-top:24px">Kuka sanoi, että ikimuistoinen ilta vaatii alkoholia? Juhlat. Keskustelut. Illat, joiden et halua päättyvän – ja aamut, joita odotat jo etukäteen.</blockquote>
-      <cite>Jenny Rostainin perustama Free Spirit tuo laadukkaat alkoholittomat juomat samaan pöytään hyvän ruoan ja hyvän seuran kanssa.</cite>
-      <p style="margin-top:24px"><a class="link-apple" href="https://freespiritdrink.com/">Lue koko tarina ›</a></p>
+      <blockquote style="margin-top:24px">”Alkoholittoman huonolaatuisen pullon kohdalla käteen ei jää muuta kuin pettymys. […] Tämän vuoksi en näe syytä, miksi alkoholittomille asiakkaille tarjottaisiin koskaan mitään muuta kuin premium-laatua.”</blockquote>
+      <cite>Jenny Rostain, perustaja ja toimitusjohtaja</cite>
+      <p class="story-p">Free Spirit tuo palkitut alkoholittomat juomat samaan pöytään hyvän ruoan ja hyvän seuran kanssa – verkossa ja Helsingin Fabianinkadun myymälässä.</p>
+      <p style="margin-top:24px"><a class="link-apple" href="https://freespiritdrink.com/free-spirit-tarina/">Lue koko tarina ›</a></p>
     </div>
   </div>
 </section>
@@ -442,6 +530,7 @@
     <li><a href="#lahjat">Joululahjat <span>›</span></a></li>
     <li><a href="#cocktailit">Cocktail-reseptit <span>›</span></a></li>
     <li><a href="#maistelut">Myymälä & maistelut <span>›</span></a></li>
+    <li><a href="#tarina">Mitä edustamme <span>›</span></a></li>
   </ul>
   <div class="lang lang-m" id="langSwitchM" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">Suomi</button><button data-lang="en" aria-pressed="false" lang="en">English</button></div>
   <div class="mnav-cta">

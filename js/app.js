@@ -88,6 +88,8 @@
     if (p.rank && p.rank <= 3) b.push(`<span class="badge badge-dark">${t("bestseller")}</span>`);
     return b.join("");
   }
+  // [CRO: price reframing] A 750 ml bottle pours ~6 glasses (125 ml): "17 €" becomes "≈ 2,83 € / lasi".
+  const perGlass = p => (p.cat === "viinit" || p.cat === "kuohuviinit") ? `<span class="pg">${t("perGlass", eur(p.price / 6))}</span>` : "";
   function card(p) {
     const flagTxt = L(p, "flag");
     const flag = p.reg ? `<p class="pcard-flag">${t("sale")}</p>` : flagTxt ? `<p class="pcard-flag neutral">${flagTxt}</p>` : "";
@@ -103,7 +105,7 @@
         <h3 class="pcard-name">${fullName(p)}</h3>
         <p class="pcard-type">${L(p, "type")}</p>
         ${note ? `<p class="pcard-note">${note}</p>` : ""}
-        <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}</div>
+        <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}${perGlass(p)}</div>
       </div>
     </article>`;
   }
@@ -198,9 +200,13 @@
     const b = e.target.closest("[data-filter]"); if (!b) return;
     activeFilter = b.dataset.filter; renderChips(); renderGrid();
   });
-  $("#railMoments").addEventListener("click", e => {
-    const a = e.target.closest("[data-moment]"); if (!a) return;
-    activeFilter = "m-" + a.dataset.moment; renderChips(); renderGrid();
+  // Any "shop by" link on the page (hero CTAs, reasons mosaic, moment cards) pre-filters the catalogue.
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-go],[data-moment]"); if (!a) return;
+    const k = a.dataset.go || "m-" + a.dataset.moment;
+    if (!filters.some(f => f.k === k)) return;
+    activeFilter = k; query = ""; $("#searchInput").value = ""; renderChips(); renderGrid();
+    track("shop_by", { filter: k });
   });
   $("#searchInput").addEventListener("input", e => {
     query = e.target.value; activeFilter = "all"; renderChips(); renderGrid();
@@ -434,10 +440,58 @@
     if (ok) track("sign_up", {});
   });
 
+  /* ================= Hero slideshow [Emotion first: one feeling per slide, a slide for everyone] =================
+     Timing lives in CSS (the progress bar's animation); when it ends we advance. Pausing the
+     animation therefore pauses the slideshow. WCAG 2.2.2: visible pause button, pause on
+     keyboard focus/hover over the copy, no autoplay with prefers-reduced-motion. */
+  const hero = $("#hero"), slides = $$(".slide", hero), tabs = $$(".hero-tab", hero), pauseBtn = $("#heroPause");
+  const SLIDE_MS = 7000, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  hero.style.setProperty("--slide-ms", SLIDE_MS + "ms");
+  let cur = 0, userPaused = reduce, hovering = false, focused = false, offscreen = false;
+  if (reduce) hero.classList.add("no-auto");
+  function syncHero() {
+    hero.classList.toggle("is-paused", userPaused || hovering || focused || offscreen || document.hidden);
+    pauseBtn.setAttribute("aria-pressed", String(userPaused));
+    pauseBtn.setAttribute("aria-label", t(userPaused ? "heroPlay" : "heroPause"));
+    hero.setAttribute("aria-roledescription", t("carousel"));
+    slides.forEach(s => s.setAttribute("aria-roledescription", t("slide")));
+    tabs.forEach((b, k) => b.setAttribute("aria-label", t("showSlide", k + 1, b.textContent.trim())));
+  }
+  function show(i) {
+    i = (i + slides.length) % slides.length; if (i === cur) return;
+    slides[cur].classList.remove("is-on"); tabs[cur].classList.remove("is-on"); tabs[cur].removeAttribute("aria-current");
+    cur = i;
+    slides[cur].classList.add("is-on"); tabs[cur].classList.add("is-on"); tabs[cur].setAttribute("aria-current", "true");
+    slides.forEach((s, k) => { s.inert = k !== cur; s.setAttribute("aria-hidden", String(k !== cur)); });
+    track("hero_slide", { slide: cur + 1 });
+  }
+  slides.forEach((s, k) => { s.inert = k !== 0; s.setAttribute("aria-hidden", String(k !== 0)); });
+  $("#heroTabs").addEventListener("animationend", e => { if (e.animationName === "heroFill") show(cur + 1); });
+  tabs.forEach((b, k) => b.addEventListener("click", () => show(k)));
+  pauseBtn.addEventListener("click", () => { userPaused = !userPaused; if (!userPaused) hero.classList.remove("no-auto"); syncHero(); });
+  $$(".slide-copy, .hero-nav", hero).forEach(el => {
+    el.addEventListener("mouseenter", () => { hovering = true; syncHero(); });
+    el.addEventListener("mouseleave", () => { hovering = false; syncHero(); });
+  });
+  hero.addEventListener("focusin", e => { focused = e.target.matches(":focus-visible"); syncHero(); });
+  hero.addEventListener("focusout", () => { focused = false; syncHero(); });
+  hero.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1);
+  });
+  let sx = null, sy = 0;
+  hero.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  new IntersectionObserver(([en]) => { offscreen = !en.isIntersecting; syncHero(); }, { threshold: .2 }).observe(hero);
+  document.addEventListener("visibilitychange", syncHero);
+
   /* ================= Render everything (also on language switch) ================= */
   function renderAll() {
     applyStatic();
-    renderRails(); renderBundles(); renderChips(); renderGrid(); renderQuiz(); tick(); renderCart();
+    renderRails(); renderBundles(); renderChips(); renderGrid(); renderQuiz(); tick(); renderCart(); syncHero();
   }
   renderAll();
 
