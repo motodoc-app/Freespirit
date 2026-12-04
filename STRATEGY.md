@@ -3,6 +3,16 @@
 Open `index.html` in a browser. It is static (HTML/CSS/JS) and needs no build step.
 All products, prices and claims come from freespiritdrink.com (Store API, Dec 2026).
 
+## Languages
+Finnish is in the HTML, which is good for SEO and works without JS. English lives in `js/i18n.js`:
+- `FS.EN.text` is keyed by each block's Finnish text.
+- `FS.EN_P` holds the product copy.
+- `FS.UI` holds the cart, quiz and toast strings.
+
+The FI/EN switch sits in the header and the mobile menu. The choice is remembered. On a first visit,
+the language comes from the browser (Finnish if it is set to Finnish, otherwise English).
+To add a string, write it in Finnish in the HTML and add the same text as a key in `FS.EN.text`.
+
 ## Design system
 - **Nike:** full-bleed editorial imagery, condensed uppercase display type (Anton), black pill CTAs,
   "shop by moment" rails, product-first cards with badges, and a header that hides on scroll.
@@ -32,5 +42,4 @@ All products, prices and claims come from freespiritdrink.com (Store API, Dec 20
 - [ ] Checkout: the concept hands over to `?add-to-cart=`. A production build uses the WooCommerce
       Store API (`/wp-json/wc/store/v1/cart/add-item`) so the whole basket carries over.
 - [ ] Wire `track()` (dataLayer) to GA4 and the Meta pixel.
-- [ ] EN version.
 - [ ] Lifestyle photos are AI concept images from the earlier sample. Product and store images belong to Free Spirit.

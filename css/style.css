@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .header.is-hidden { transform: translateY(-100%); }
 .header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
 .header-in { height: var(--header-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-.logo { font-family: Georgia, "Times New Roman", serif; font-size: 25px; letter-spacing: -.02em; display: inline-flex; align-items: baseline; gap: 6px; }
+.logo { white-space: nowrap; font-family: Georgia, "Times New Roman", serif; font-size: 25px; letter-spacing: -.02em; display: inline-flex; align-items: baseline; gap: 6px; }
 .logo b { font-family: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0; background: var(--ink); color: #fff; border-radius: 6px; padding: 1px 6px; transform: translateY(-3px); }
 .nav { display: flex; gap: 4px; }
 .nav > li { list-style: none; }
@@ -144,6 +144,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cart-count.bump { animation: bump .45s var(--ease); }
 @keyframes bump { 40% { transform: translateX(-50%) scale(1.6); } }
 .menu-btn { display: none; }
+
+/* Language switch */
+.lang { display: inline-flex; background: var(--grey); border-radius: var(--pill); padding: 3px; margin-right: 6px; }
+.lang button { height: 30px; min-width: 38px; padding: 0 10px; border-radius: var(--pill); font-size: 13px; font-weight: 600; color: var(--muted); transition: background .2s, color .2s; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.lang button:hover { color: var(--ink); }
+.lang-m { margin: 8px 0 24px; align-self: flex-start; }
+.lang-m button { height: 40px; padding: 0 18px; font-size: 15px; }
 
 /* Mega menu */
 .mega {
@@ -526,8 +534,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .menu-btn { display: grid; }
   .header-in { grid-template-columns: auto 1fr; }
   .header-tools { gap: 2px; }
-  .search { width: 40px; padding: 0; justify-content: center; background: none; }
-  .search input { display: none; }
+  .header-tools .lang button { min-width: 34px; padding: 0 8px; }
+  .search { display: none; }
   .rail-products { grid-auto-columns: calc((100% - 24px) / 2.3); }
   .rail-moments { grid-auto-columns: calc((100% - 24px) / 2.2); }
   .rail-cocktails { grid-auto-columns: calc((100% - 24px) / 2.6); }
