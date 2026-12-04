@@ -52,6 +52,9 @@ so nothing on the landing page competes with anything else.
 | `cocktailit.html` | Free recipes, ingredients to the bag in one click | Door card "Sekoita itse." |
 | `tarina.html` | Brand promise, founder, press, store and tastings, B2B | Brand band "Lue tarinamme" |
 | `yhteystiedot.html` | Store, opening hours and special hours, contacts, B2B, contact form | Header, footer |
+| `b2b.html` | B2B & HoReCa: who it's for, free tastings and pairing, how to order, price-list request form | Header, footer, gifts page, story page, contact page |
+| `tastingit.html` | Guided tastings (I–III, Christmas party) and events, booking form | Header, footer, story page |
+| `toimitus.html` | Delivery times and prices, payment methods, returns | Footer, contact page |
 
 The header, footer, cart drawer, mobile menu and toast live in `js/layout.js`, so every page shares them.
 The bag and the language choice carry over between pages (localStorage).

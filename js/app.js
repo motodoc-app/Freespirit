@@ -521,13 +521,23 @@
     $("#clubMsg").textContent = ok ? t("clubOk") : t("clubBad");
     if (ok) track("sign_up", {});
   });
-  const contactForm = $("#contactForm");
-  if (contactForm) contactForm.addEventListener("submit", e => {
+  // Contact, B2B and tasting forms: check required fields, then a demo confirmation (nothing is sent).
+  $$("form.cform").forEach(f => f.addEventListener("submit", e => {
     e.preventDefault();
-    const ok = $("#cfName").value.trim() && /\S+@\S+\.\S+/.test($("#cfEmail").value.trim()) && $("#cfMsg").value.trim();
-    $("#cfStatus").textContent = ok ? t("contactOk") : t("contactBad");
-    if (ok) { contactForm.reset(); track("contact", {}); }
+    const ok = $$("[required]", f).every(i => i.value.trim() && (i.type !== "email" || /\S+@\S+\.\S+/.test(i.value.trim())));
+    $(".cform-msg", f).textContent = ok ? t("contactOk") : t("contactBad");
+    if (ok) { f.reset(); track("form_submit", { form: f.id }); }
+  }));
+  // ?aihe=b2b preselects the contact topic; tasting cards preselect the event in the booking form
+  const topic = $("#cfTopic"), aihe = params.get("aihe");
+  if (topic && aihe && $(`option[value="${CSS.escape(aihe)}"]`, topic)) topic.value = aihe;
+  const tfEvent = $("#tfEvent");
+  if (tfEvent) document.addEventListener("click", e => {
+    const c = e.target.closest("[data-event]"); if (!c) return;
+    const i = [...tfEvent.options].findIndex(o => o.dataset.fi === c.dataset.event || o.text === c.dataset.event);
+    if (i >= 0) tfEvent.selectedIndex = i;
   });
+  if (tfEvent) [...tfEvent.options].forEach(o => { o.dataset.fi = o.text; });
 
   /* ================= Hero slideshow [Emotion first: one feeling per slide, a slide for everyone] =================
      Dots + arrows, a small pause button. WCAG 2.2.2: pause button, pauses on hover/keyboard focus,

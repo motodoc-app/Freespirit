@@ -44,7 +44,8 @@
         <li class="has-mega"><a href="juomat.html" aria-expanded="false" aria-controls="mega"${cur("juomat")}>Juomat</a></li>
         <li><a href="loyda.html"${cur("loyda")}>Löydä juomasi</a></li>
         <li><a href="lahjat.html" class="hot"${cur("lahjat")}>Joululahjat</a></li>
-        <li><a href="tarina.html"${cur("tarina")}>Tarinamme</a></li>
+        <li><a href="tastingit.html"${cur("tastingit")}>Tastingit</a></li>
+        <li><a href="b2b.html"${cur("b2b")}>B2B</a></li>
         <li><a href="yhteystiedot.html"${cur("yhteystiedot")}>Yhteystiedot</a></li>
       </ul>
     </nav>
@@ -72,12 +73,14 @@
       <div><h4>Lahjat</h4><ul>
         <li><a href="lahjat.html">Joululahjat</a></li>
         <li><a href="lahjat.html#lahjakortit">Lahjakortit</a></li>
-        <li><a href="juomat.html#paketit">Paketit</a></li></ul></div>
+        <li><a href="juomat.html#paketit">Paketit</a></li>
+        <li><a href="b2b.html">Yrityslahjat</a></li></ul></div>
       <div><h4>Tutustu</h4><ul>
         <li><a href="loyda.html">Löydä juomasi</a></li>
         <li><a href="cocktailit.html">Cocktailit</a></li>
+        <li><a href="tastingit.html">Tastingit</a></li>
         <li><a href="tarina.html">Tarinamme</a></li>
-        <li><a href="yhteystiedot.html">Yhteystiedot</a></li></ul></div>
+        <li><a href="toimitus.html">Tilaus ja toimitus</a></li></ul></div>
       <a class="mega-card" href="loyda.html"><img src="assets/c/negroni.webp" alt="" loading="lazy"><span>Löydä juomasi →</span></a>
     </div>
   </div>
@@ -94,14 +97,14 @@
         <li><a href="lahjat.html">Lahjat</a></li></ul></div>
       <div><h4>Apua</h4><ul>
         <li><a href="yhteystiedot.html">Yhteystiedot</a></li>
-        <li><a href="https://freespiritdrink.com/">Tilaus ja toimitus</a></li>
-        <li><a href="https://freespiritdrink.com/">Palautukset</a></li>
+        <li><a href="toimitus.html">Tilaus ja toimitus</a></li>
+        <li><a href="toimitus.html#palautukset">Palautukset</a></li>
         <li><a href="https://freespiritdrink.com/">Oma tili</a></li></ul></div>
       <div><h4>Free Spirit</h4><ul>
         <li><a href="tarina.html">Tarinamme</a></li>
         <li><a href="yhteystiedot.html#myymala">Myymälä</a></li>
-        <li><a href="tarina.html#maistelut">Maistelut</a></li>
-        <li><a href="yhteystiedot.html#b2b">B2B &amp; HoReCa</a></li></ul></div>
+        <li><a href="tastingit.html">Tastingit</a></li>
+        <li><a href="b2b.html">B2B &amp; HoReCa</a></li></ul></div>
       <div><h4>Seuraa</h4><ul>
         <li><a href="https://www.instagram.com/">Instagram</a></li>
         <li><a href="https://www.facebook.com/">Facebook</a></li>
@@ -140,6 +143,8 @@
     <li><a href="loyda.html">Löydä juomasi <span>›</span></a></li>
     <li><a href="lahjat.html">Joululahjat <span>›</span></a></li>
     <li><a href="cocktailit.html">Cocktailit <span>›</span></a></li>
+    <li><a href="tastingit.html">Tastingit <span>›</span></a></li>
+    <li><a href="b2b.html">B2B <span>›</span></a></li>
     <li><a href="tarina.html">Tarinamme <span>›</span></a></li>
     <li><a href="yhteystiedot.html">Yhteystiedot <span>›</span></a></li>
   </ul>

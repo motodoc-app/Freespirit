@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tastingit ja tilaisuudet – Free Spirit 0 %</title>
+<meta name="description" content="Ohjatut alkoholittomat tastingit Helsingissä: pikkujoulut, yksityistilaisuudet, avoimet tastingit ja 0% Bar juhliin.">
+<meta name="theme-color" content="#152c2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tastingit">
+<script src="js/layout.js"></script>
+
+<main id="main">
+<section class="gift" aria-labelledby="h-taste">
+  <div class="gift-grid">
+    <div class="gift-media"><img src="assets/tasting.webp" alt="Mies maistaa punaviiniä" fetchpriority="high"></div>
+    <div class="gift-copy">
+      <p class="eyebrow">Tastingit &amp; tilaisuudet</p>
+      <h1 class="display d-l" id="h-taste">Maista.<br>Löydä suosikki.</h1>
+      <p class="lede light-lede">Asiantuntija kertoo aromeista, valmistuksesta ja ruokapareista. Fabianinkadulla tai teillä.</p>
+      <div class="gift-ctas" style="margin-top:28px"><a class="btn btn-light" href="#varaa">Varaa tasting</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-tlevels">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h-sec" id="h-tlevels">Ohjattu tasting</h2><p class="sec-sub">Ystäville, työporukalle tai juhlaan.</p></div></div>
+    <div class="tiers">
+      <a class="tier" href="#varaa" data-event="0% Tasting I"><span class="tier-n">I</span><h3>0% Tasting I</h3><p class="tier-p">35 €</p><span class="btn btn-line btn-sm">Varaa</span></a>
+      <a class="tier featured" href="#varaa" data-event="0% Tasting II"><span class="badge badge-aqua">Suosituin</span><span class="tier-n">II</span><h3>0% Tasting II</h3><p class="tier-p">40 €</p><span class="btn btn-aqua btn-sm">Varaa</span></a>
+      <a class="tier" href="#varaa" data-event="0% Tasting III"><span class="tier-n">III</span><h3>0% Tasting III</h3><p class="tier-p">45 €</p><span class="btn btn-line btn-sm">Varaa</span></a>
+      <a class="tier xmas" href="#varaa" data-event="Pikkujoulut"><span class="tier-n">★</span><h3>0% Pikkujoulu Tasting</h3><p class="tier-p">42 €</p><span class="btn btn-line btn-sm">Varaa</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="h-events">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-sec" id="h-events">Tilaisuudet</h2></div>
+    <div class="ecards">
+      <a class="ecard" href="#varaa" data-event="Pikkujoulut"><img src="assets/xmas.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>Pikkujoulut</h3><p>Alkoholiton tasting koko porukalle.</p><span class="ecard-cta">Varaa ›</span></div></a>
+      <a class="ecard" href="#varaa" data-event="Yksityistilaisuus showroomissa"><img src="assets/store.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>Yksityistilaisuus</h3><p>Showroom vain teille.</p><span class="ecard-cta">Varaa ›</span></div></a>
+      <a class="ecard" href="#varaa" data-event="0% Tasting Club – avoin tasting"><img src="assets/dark-primapave.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>0% Tasting Club</h3><p>Avoimet tastingit. Teema vaihtuu viikoittain.</p><span class="ecard-cta">Varaa ›</span></div></a>
+      <a class="ecard" href="#varaa" data-event="Tasting ryhmälle"><img src="assets/toast.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>Ryhmille</h3><p>Polttarit, synttärit, vauvakutsut.</p><span class="ecard-cta">Varaa ›</span></div></a>
+      <a class="ecard" href="#varaa" data-event="0% Bar juhliin"><img src="assets/c/negroni.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>0% Bar</h3><p>Cocktail- ja viinibaari juhliinne. Lasit mukana.</p><span class="ecard-cta">Varaa ›</span></div></a>
+      <a class="ecard" href="#varaa" data-event="Skumppa-jooga"><img src="assets/saicho-forest.webp" alt="" loading="lazy"><div class="ecard-copy"><h3>Skumppa-jooga</h3><p>Joogaa ja alkoholitonta kuohuvaa.</p><span class="ecard-cta">Varaa ›</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="varaa" style="padding-top:0" aria-labelledby="h-book">
+  <div class="wrap">
+    <div class="ccard">
+      <h2 class="display d-m" id="h-book">Varaa tasting.</h2>
+      <p class="sec-sub">Kerro päivä ja porukan koko. Vahvistamme sähköpostilla.</p>
+      <form class="cform" id="tastingForm" novalidate>
+        <label class="full"><span>Tilaisuus</span>
+          <select id="tfEvent">
+            <option>0% Tasting I</option>
+            <option>0% Tasting II</option>
+            <option>0% Tasting III</option>
+            <option>Pikkujoulut</option>
+            <option>Yksityistilaisuus showroomissa</option>
+            <option>0% Tasting Club – avoin tasting</option>
+            <option>Tasting ryhmälle</option>
+            <option>0% Bar juhliin</option>
+            <option>Skumppa-jooga</option>
+          </select>
+        </label>
+        <label><span>Päivä</span><input type="date"></label>
+        <label><span>Henkilömäärä</span><input type="number" min="1" inputmode="numeric"></label>
+        <label><span>Nimi</span><input autocomplete="name" required></label>
+        <label><span>Puhelin</span><input type="tel" autocomplete="tel"></label>
+        <label class="full"><span>Sähköposti</span><input type="email" autocomplete="email" required></label>
+        <label class="full"><span>Viesti</span><textarea></textarea></label>
+        <div class="full cform-foot">
+          <button class="btn btn-dark" type="submit">Lähetä varaus</button>
+          <span class="cform-msg" role="status">Vastaamme arkisin.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="bottom-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
