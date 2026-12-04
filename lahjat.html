@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joululahjat – Free Spirit 0 %</title>
+<meta name="description" content="Alkoholittomat joululahjat ja lahjakortit. Lahjakortti sähköpostiin 12 tunnissa.">
+<meta name="theme-color" content="#152c2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lahjat">
+<script src="js/layout.js"></script>
+
+<main id="main">
+<section class="gift" id="lahjakortit" aria-labelledby="h-gift">
+  <div class="gift-grid">
+    <div class="gift-media"><img src="assets/gift.webp" alt="Lahjapakattu kuohuviinipullo" fetchpriority="high"></div>
+    <div class="gift-copy">
+      <h1 class="display d-l gift-h1" id="h-gift">Lahja, joka<br>muistetaan.</h1>
+      <div class="countdown" id="countdown" aria-label="Aikaa jouluun"></div>
+      <p class="gift-note" id="giftNote">Lahjakortti sähköpostiin 12 tunnissa.</p>
+      <div class="gift-cards" role="group" aria-label="Valitse lahjakortti">
+        <button class="gc" aria-pressed="false" data-gc="6788"><strong>30 €</strong></button>
+        <button class="gc" aria-pressed="false" data-gc="8293"><strong>65 €</strong></button>
+        <button class="gc" aria-pressed="true" data-gc="6787"><strong>100 €</strong><small>Suosituin</small></button>
+      </div>
+      <div class="gift-ctas">
+        <button class="btn btn-light" id="giftAdd">Lisää koriin</button>
+        <a class="btn btn-ghost-light" href="#lahjapaketit">Lahjapaketit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lahjapaketit" aria-labelledby="h-packs">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h-sec" id="h-packs">Valmiiksi paketoitu</h2><p class="sec-sub">Avaa, anna, ilahduta.</p></div></div>
+    <div class="grid-products" id="giftGrid"></div>
+  </div>
+</section>
+
+<!-- B2B -->
+<section class="sec-tight b2b" aria-labelledby="h-b2b">
+  <div class="wrap b2b-in">
+    <div>
+      <h2 class="h-sec" id="h-b2b">Yrityslahjat</h2>
+      <p>Lahjapaketit asiakkaille ja tiimille. Logolla tai ilman.</p>
+    </div>
+    <a class="btn btn-aqua" href="yhteystiedot.html#b2b">Pyydä tarjous</a>
+  </div>
+</section>
+</main>
+
+<div id="bottom-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yhteystiedot – Free Spirit 0 %</title>
+<meta name="description" content="Free Spirit Flagship, Fabianinkatu 31, Helsinki. Aukioloajat, asiakaspalvelu ja B2B-yhteystiedot.">
+<meta name="theme-color" content="#152c2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="yhteystiedot">
+<script src="js/layout.js"></script>
+
+<main id="main">
+<section class="page-head" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h1 class="display d-l" id="h-contact">Ota yhteyttä.</h1>
+    <p class="lede">Tule käymään, soita tai kirjoita. Vastaamme nopeasti.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="Yhteystiedot">
+  <div class="wrap contact-grid">
+    <article class="ccard store-card" id="myymala">
+      <img src="assets/store.webp" alt="Free Spirit -myymälä Fabianinkadulla Helsingissä" loading="lazy">
+      <div class="store-body">
+        <p class="eyebrow">Free Spirit Flagship</p>
+        <h2 class="h-sec">Myymälä</h2>
+        <p class="c-line"><svg><use href="#i-pin"/></svg><a href="https://maps.google.com/?q=Fabianinkatu+31,+00100+Helsinki">Fabianinkatu 31, 00100 Helsinki</a></p>
+        <dl class="hours">
+          <dt>ma–pe</dt><dd>11–19</dd>
+          <dt>la</dt><dd>11–18</dd>
+          <dt>su</dt><dd>12–17</dd>
+        </dl>
+        <div class="special">
+          <h3>Poikkeavat aukioloajat</h3>
+          <dl class="hours">
+            <dt>6.12.</dt><dd>12–18</dd>
+            <dt>21.–23.12.</dt><dd>10–20</dd>
+            <dt>24.12.</dt><dd>11–16</dd>
+            <dt>25.12.</dt><dd>suljettu</dd>
+            <dt>26.12.</dt><dd>12–16</dd>
+            <dt>31.12.</dt><dd>11–21</dd>
+            <dt>1.1.2027</dt><dd>suljettu</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <div class="contact-side">
+      <article class="ccard">
+        <p class="eyebrow">Kuluttaja-asiakkaat</p>
+        <h2 class="h-sec">Asiakaspalvelu</h2>
+        <p class="c-line"><svg><use href="#i-mail"/></svg><a href="mailto:contact@freespiritdrink.com">contact@freespiritdrink.com</a></p>
+        <p class="c-line"><svg><use href="#i-phone"/></svg><a href="tel:+358406617057">+358 40 661 7057</a></p>
+        <p class="wolt">Tilaa myös Woltista Helsingin alueella.</p>
+      </article>
+      <article class="ccard dark" id="b2b">
+        <p class="eyebrow">Yritykset, ravintolat, maahantuonti ja media</p>
+        <h2 class="h-sec">B2B</h2>
+        <p class="c-line"><svg><use href="#i-mail"/></svg><a href="mailto:b2b@freespiritdrink.com">b2b@freespiritdrink.com</a></p>
+        <p class="c-line"><svg><use href="#i-phone"/></svg><a href="tel:+358452388833">+358 45 238 8833</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="yhteydenotto" style="padding-top:0" aria-labelledby="h-form">
+  <div class="wrap">
+    <div class="ccard">
+      <h2 class="h-sec" id="h-form">Lähetä viesti</h2>
+      <form class="cform" id="contactForm" novalidate>
+        <label class="full"><span>Aihe</span>
+          <select id="cfTopic">
+            <option>Kuluttaja-asiakas</option>
+            <option>Yritysasiakas – B2B</option>
+            <option>Tapahtuma- ja tilatiedustelu</option>
+            <option>Media</option>
+            <option>Vaikuttaja</option>
+          </select>
+        </label>
+        <label><span>Nimi</span><input id="cfName" autocomplete="name" required></label>
+        <label><span>Puhelin</span><input id="cfPhone" type="tel" autocomplete="tel"></label>
+        <label class="full"><span>Sähköposti</span><input id="cfEmail" type="email" autocomplete="email" required></label>
+        <label class="full"><span>Viesti</span><textarea id="cfMsg" required></textarea></label>
+        <div class="full cform-foot">
+          <button class="btn btn-dark" type="submit">Lähetä</button>
+          <span class="cform-msg" id="cfStatus" role="status">Vastaamme arkisin.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="bottom-slot"></div>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

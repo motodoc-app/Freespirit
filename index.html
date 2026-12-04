@@ -12,145 +12,75 @@
 <link rel="preload" as="image" href="assets/night.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<a class="skip" href="#main">Siirry sisältöön</a>
-
-<!-- Icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8.25 8.25V6a2.25 2.25 0 0 1 2.25-2.25h3A2.25 2.25 0 0 1 15.75 6v2.25m-11.25 0h15l-1.05 11.12a1.5 1.5 0 0 1-1.49 1.38H6.79a1.5 1.5 0 0 1-1.49-1.38L4.5 8.25Z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m20.5 20.5-5.2-5.2m1.7-4.55a6.25 6.25 0 1 1-12.5 0 6.25 6.25 0 0 1 12.5 0Z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M21 5.25H3M21 12H3m18 6.75H3"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m18 6-12 12M6 6l12 12"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M15.5 19 8.5 12l7-7"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m8.5 5 7 7-7 7"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3.5 14.6 9l6 .6-4.5 4 1.3 5.9L12 16.5l-5.4 3 1.3-5.9-4.5-4 6-.6L12 3.5Z"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2.75 6.75h11v9.5h-11zM13.75 9.75h4l3.5 3.5v3h-7.5M6.5 18.75a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Zm11 0a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Z"/></symbol>
-  <symbol id="i-cloche" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 17.25h18M4.5 17.25a7.5 7.5 0 0 1 15 0M12 9.75V7.5m-1.5 0h3"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 3 4.5 6v5.25c0 4.5 3.2 8.25 7.5 9.75 4.3-1.5 7.5-5.25 7.5-9.75V6L12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="m8.75 12 2.25 2.25 4.25-4.5"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
-  <symbol id="i-people" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 11.25a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Zm-6 9a6 6 0 0 1 12 0m1.5-9a3 3 0 1 0 0-6m2.25 15a5.25 5.25 0 0 0-3-4.75"/></symbol>
-</svg>
-
-<!-- Announcement (rotating) -->
-<div class="announce" role="region" aria-label="Tiedotteet">
-  <div class="announce-track">
-    <p class="announce-item is-on">Ilmainen toimitus yli 50 €</p>
-    <p class="announce-item">Lahjakortti sähköpostiin 12 tunnissa</p>
-  </div>
-</div>
-
-<!-- Header -->
-<header class="header" id="top">
-  <div class="wrap header-in">
-    <a href="#top" class="logo" aria-label="Free Spirit etusivu">free spirit <b>0%</b></a>
-    <nav aria-label="Päävalikko">
-      <ul class="nav">
-        <li class="has-mega"><button aria-expanded="false" aria-controls="mega">Kauppa</button></li>
-        <li><a href="#suosituimmat">Suosituimmat</a></li>
-        <li><a href="#paketit">Paketit</a></li>
-        <li><a href="#lahjat" class="hot">Joululahjat</a></li>
-        <li><a href="#tarina">Tarinamme</a></li>
-      </ul>
-    </nav>
-    <div class="header-tools">
-      <div class="lang" id="langSwitch" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">FI</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></div>
-      <label class="search">
-        <svg width="24" height="24"><use href="#i-search"/></svg>
-        <span class="sr-only">Hae</span>
-        <input type="search" placeholder="Hae" id="searchInput">
-      </label>
-      <button class="icon-btn" id="cartBtn" aria-label="Ostoskori">
-        <svg><use href="#i-bag"/></svg><span class="cart-count" id="cartCount"></span>
-      </button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Valikko"><svg><use href="#i-menu"/></svg></button>
-    </div>
-  </div>
-  <div class="mega" id="mega" role="region" aria-label="Kauppa">
-    <div class="mega-in">
-      <div><h4>Viinit</h4><ul>
-        <li><a href="https://freespiritdrink.com/alkoholiton-punaviini/">Punaviinit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholiton-valkoviini/">Valkoviinit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholiton-rose/">Roséeviinit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-still-viinit/">Kaikki viinit</a></li></ul></div>
-      <div><h4>Kuohuviinit</h4><ul>
-        <li><a href="https://freespiritdrink.com/valkoiset-kuohuviinit/">Valkoiset kuohuviinit</a></li>
-        <li><a href="https://freespiritdrink.com/rosee-kuohuviinit/">Roséekuohuviinit</a></li>
-        <li><a href="https://freespiritdrink.com/kuohuvat-teet/">Kuohuvat teet</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-kuohuviinit/">Kaikki kuohuviinit</a></li></ul></div>
-      <div><h4>Spiritit</h4><ul>
-        <li><a href="https://freespiritdrink.com/alkoholiton-gin-tequila/">Ginit & tequilat</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholiton-viski-rommi/">Viskit & rommit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholiton-likoori-katkero/">Liköörit & katkerot</a></li>
-        <li><a href="https://freespiritdrink.com/valmiit-juomasekoitukset-alkoholittomat-spiritit/">Valmiit cocktailit</a></li></ul></div>
-      <div><h4>Lahjat & muut</h4><ul>
-        <li><a href="https://freespiritdrink.com/sober-santa-holiday-shop/">Sober Santa™ Holiday Shop</a></li>
-        <li><a href="https://freespiritdrink.com/lahjakortit/">Lahjakortit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-juomapaketit/">Juomapaketit</a></li>
-        <li><a href="https://freespiritdrink.com/tarjoukset/">Tarjoukset</a></li></ul></div>
-      <a class="mega-card" href="#loyda"><img src="assets/c/negroni.webp" alt="" loading="lazy"><span>Löydä juomasi →</span></a>
-    </div>
-  </div>
-</header>
+<body data-page="home">
+<script src="js/layout.js"></script>
 
 <main id="main">
-
-<!-- HERO: Nike slideshow. One feeling per slide, a few words, one button. -->
+<!-- HERO: one feeling per slide, a few words, one button. Captions sit where the photo has room. -->
 <section class="hero" id="hero" aria-roledescription="karuselli" aria-label="Free Spirit 0 %">
   <div class="slides" id="slides">
-    <article class="slide is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:46% 50%">
+    <article class="slide cap-left is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:46% 50%">
       <img src="assets/night.webp" alt="Ystävät nostavat maljan illallisella" fetchpriority="high">
       <div class="slide-copy wrap">
+        <p class="slide-brand"><span>free spirit</span> <b>0%</b></p>
         <h1 class="display slide-h">Kaikki maku.<br>Nolla prosenttia.</h1>
         <p class="slide-sub">Viinit, kuohuvat ja drinkit ilman alkoholia.</p>
-        <div class="slide-ctas"><a href="#suosituimmat" class="btn btn-light">Osta nyt</a></div>
+        <div class="slide-ctas"><a href="juomat.html" class="btn btn-light">Osta nyt</a></div>
       </div>
     </article>
-    <article class="slide" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:50% 50%;--mpos:74% 50%">
+    <article class="slide cap-left" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:62% 50%;--mpos:74% 50%">
       <img src="assets/xmas.webp" alt="Ystävät nostavat maljan jouluisella illallisella" loading="lazy" decoding="async">
       <div class="slide-copy wrap">
         <h2 class="display slide-h">Kuplia<br>jouluun.</h2>
         <p class="slide-sub">Jokaiselle pöydän ääressä.</p>
-        <div class="slide-ctas"><a href="#lahjat" class="btn btn-light">Joululahjat</a></div>
+        <div class="slide-ctas"><a href="lahjat.html" class="btn btn-light">Joululahjat</a></div>
       </div>
     </article>
-    <article class="slide" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:50% 40%;--mpos:76% 40%">
-      <img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async">
-      <div class="slide-copy wrap">
-        <h2 class="display slide-h">Kaikki<br>mukaan.</h2>
+    <article class="slide slide-panel" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:92% 40%;--mpos:66% 40%">
+      <div class="panel-media"><img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async"></div>
+      <div class="panel-copy">
+        <h2 class="display slide-h">Kaikki mukaan.</h2>
         <p class="slide-sub">Ei selityksiä. Vain kippis.</p>
-        <div class="slide-ctas"><a href="#loyda" class="btn btn-light">Löydä juomasi</a></div>
+        <div class="slide-ctas"><a href="loyda.html" class="btn btn-light">Löydä juomasi</a></div>
       </div>
     </article>
-    <article class="slide" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 4" style="--pos:50% 50%;--mpos:34% 50%">
-      <img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa meren rannalla" loading="lazy" decoding="async">
+    <article class="slide slide-split cap-bottom" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 4">
+      <div class="split">
+        <figure class="split-half" style="--pos:50% 30%;--mpos:50% 30%"><img src="assets/friends.webp" alt="Ystävät nauravat juhlissa kuohuvaa lasissa" loading="lazy" decoding="async"><figcaption>Lauantai-ilta</figcaption></figure>
+        <figure class="split-half" style="--pos:40% 40%;--mpos:40% 30%"><img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa meren rannalla" loading="lazy" decoding="async"><figcaption>Sunnuntaiaamu</figcaption></figure>
+      </div>
       <div class="slide-copy wrap">
         <h2 class="display slide-h">Hyvä ilta.<br>Parempi aamu.</h2>
-        <p class="slide-sub">Herää valmiina mihin vain.</p>
-        <div class="slide-ctas"><a href="#suosituimmat" class="btn btn-light">Osta suosikit</a></div>
+        <div class="slide-ctas"><a href="juomat.html" class="btn btn-light">Osta suosikit</a></div>
       </div>
     </article>
   </div>
-  <div class="hero-nav wrap">
-    <div class="hero-tabs" id="heroTabs" role="group" aria-label="Valitse dia">
-      <button class="hero-tab is-on" data-go-slide="0" aria-current="true"><i></i><span>0 %</span></button>
-      <button class="hero-tab" data-go-slide="1"><i></i><span>Joulu</span></button>
-      <button class="hero-tab" data-go-slide="2"><i></i><span>Kaikille</span></button>
-      <button class="hero-tab" data-go-slide="3"><i></i><span>Aamu</span></button>
+  <div class="hero-ctrl">
+    <div class="hero-dots" id="heroDots" role="group" aria-label="Valitse dia">
+      <button class="hero-dot is-on" data-go-slide="0" aria-current="true"></button>
+      <button class="hero-dot" data-go-slide="1"></button>
+      <button class="hero-dot" data-go-slide="2"></button>
+      <button class="hero-dot" data-go-slide="3"></button>
     </div>
+    <button class="hero-arrow" data-hero-dir="-1" aria-label="Edellinen dia"><svg><use href="#i-left"/></svg></button>
+    <button class="hero-arrow" data-hero-dir="1" aria-label="Seuraava dia"><svg><use href="#i-right"/></svg></button>
     <button class="hero-pause" id="heroPause" aria-label="Pysäytä diaesitys" aria-pressed="false"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
   </div>
 </section>
 
-<!-- Trust strip: four facts, one line each -->
-<section class="trust" aria-label="Miksi Free Spirit">
-  <div class="wrap trust-in">
-    <div class="trust-item"><svg><use href="#i-people"/></svg><strong>50 000+ asiakasta</strong></div>
-    <div class="trust-item"><svg><use href="#i-cloche"/></svg><strong>Huippuravintoloiden suosima</strong></div>
-    <div class="trust-item"><svg><use href="#i-star"/></svg><strong>Pohjoismaiden suurin valikoima</strong></div>
-    <div class="trust-item"><svg><use href="#i-truck"/></svg><strong>Ilmainen toimitus yli 50 €</strong></div>
+<!-- Social proof: one line that drifts slowly; swipe or drag it too -->
+<section class="proof" aria-label="Miksi Free Spirit">
+  <div class="ticker" data-ticker data-speed="26">
+    <ul class="ticker-track">
+      <li><svg><use href="#i-people"/></svg><span>50 000+ asiakasta</span></li>
+      <li><svg><use href="#i-cloche"/></svg><span>Huippuravintoloiden suosima</span></li>
+      <li><svg><use href="#i-star"/></svg><span>Pohjoismaiden suurin valikoima</span></li>
+      <li><svg><use href="#i-truck"/></svg><span>Ilmainen toimitus yli 50 €</span></li>
+      <li><svg><use href="#i-medal"/></svg><span>French Bloom: Michelin Guiden juomakumppani</span></li>
+      <li><svg><use href="#i-medal"/></svg><span>New York Timesin suosikki: Noughty</span></li>
+      <li><svg><use href="#i-pin"/></svg><span>Myymälä Helsingissä</span></li>
+      <li><svg><use href="#i-gift"/></svg><span>Lahjakortti 12 tunnissa</span></li>
+    </ul>
   </div>
 </section>
 
@@ -159,7 +89,7 @@
   <div class="wrap sec-head">
     <h2 class="h-sec" id="h-best">Suosituimmat</h2>
     <div class="rail-ctrl">
-      <a href="#valikoima" class="link-u" style="margin-right:12px">Katso kaikki</a>
+      <a href="juomat.html" class="link-u" style="margin-right:12px">Katso kaikki</a>
       <button class="round" data-rail="railBest" data-dir="-1" aria-label="Edellinen"><svg><use href="#i-left"/></svg></button>
       <button class="round" data-rail="railBest" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
     </div>
@@ -167,18 +97,78 @@
   <div class="rail rail-products" id="railBest"></div>
 </section>
 
-<!-- Your reason (Nike "Shop by sport"): photo + one word -->
+<!-- Your reason: photo + one word, each opens the shop already filtered -->
 <section class="sec reasons" id="syyt" style="padding-top:0" aria-labelledby="h-why">
   <div class="wrap">
     <div class="sec-head"><h2 class="h-sec" id="h-why">Mikä on sinun syysi?</h2></div>
     <div class="reason-grid">
-      <a class="reason" href="#valikoima" data-go="kuohuviinit"><img src="assets/expecting.webp" alt="" loading="lazy"><h3>Odotat.</h3></a>
-      <a class="reason" href="#loyda"><img src="assets/morning.webp" alt="" loading="lazy"><h3>Treenaat.</h3></a>
-      <a class="reason" href="#valikoima" data-moment="sauna"><img src="assets/sauna-winter.webp" alt="" loading="lazy"><h3>Saunot.</h3></a>
-      <a class="reason" href="#valikoima" data-moment="dinner"><img src="assets/dinner.webp" alt="" loading="lazy"><h3>Kokkaat.</h3></a>
-      <a class="reason" href="#valikoima" data-moment="celebrate"><img src="assets/nye.webp" alt="" loading="lazy"><h3>Juhlit.</h3></a>
-      <a class="reason" href="#suosituimmat"><img src="assets/friends.webp" alt="" loading="lazy"><h3>Haluat vain.</h3></a>
+      <a class="reason" href="juomat.html?f=kuohuviinit"><img src="assets/expecting.webp" alt="" loading="lazy"><h3>Odotat.</h3></a>
+      <a class="reason" href="loyda.html"><img src="assets/morning.webp" alt="" loading="lazy"><h3>Treenaat.</h3></a>
+      <a class="reason" href="juomat.html?f=m-sauna"><img src="assets/sauna-winter.webp" alt="" loading="lazy"><h3>Saunot.</h3></a>
+      <a class="reason" href="juomat.html?f=m-dinner"><img src="assets/dinner.webp" alt="" loading="lazy"><h3>Kokkaat.</h3></a>
+      <a class="reason" href="juomat.html?f=m-celebrate"><img src="assets/nye.webp" alt="" loading="lazy"><h3>Juhlit.</h3></a>
+      <a class="reason" href="juomat.html"><img src="assets/friends.webp" alt="" loading="lazy"><h3>Haluat vain.</h3></a>
     </div>
+  </div>
+</section>
+
+<!-- Awards: social proof from juries, drifts slowly, scroll by hand too -->
+<section class="awards" aria-labelledby="h-awards">
+  <div class="wrap awards-head">
+    <h2 class="display d-l" id="h-awards">Palkitut juomat.</h2>
+    <p class="lede">Maistettu. Palkittu. Valittu.</p>
+  </div>
+  <div class="ticker" data-ticker data-speed="20">
+    <ul class="ticker-track">
+      <li><a class="award" href="juomat.html?f=kuohuviinit">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">The New York Times</strong>
+        <span class="award-d">Paras alkoholiton kuohuviini 2023–2026</span>
+        <span class="award-p"><span>Noughty Sparkling Chardonnay</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?q=French%20Bloom">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">Michelin Guide</strong>
+        <span class="award-d">Virallinen alkoholiton juomakumppani</span>
+        <span class="award-p"><span>French Bloom</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?f=spiritit">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">World Drinks Awards</strong>
+        <span class="award-d">Kultaa</span>
+        <span class="award-p"><span>Botaniets Original</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?f=kuohuviinit">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">The New York Times</strong>
+        <span class="award-d">Paras alkoholiton roséekuohuviini</span>
+        <span class="award-p"><span>Noughty Sparkling Rosé</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?q=French%20Bloom">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">Formula 1</strong>
+        <span class="award-d">Virallinen alkoholiton juomakumppani</span>
+        <span class="award-p"><span>French Bloom</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?f=spiritit">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">New York International Spirits Competition</strong>
+        <span class="award-d">Hopeaa</span>
+        <span class="award-p"><span>Botaniets Original</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?q=Prima%20Pav%C3%A9">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">Michelin-ravintolat</strong>
+        <span class="award-d">Ravintoloiden suosikki</span>
+        <span class="award-p"><span>Prima Pavé Blanc de Blancs</span></span>
+      </a></li>
+      <li><a class="award" href="juomat.html?q=So%20Jennie">
+        <span class="award-medal"><svg><use href="#i-medal"/></svg></span>
+        <strong class="award-t">Kansainväliset raadit</strong>
+        <span class="award-d">Palkittu yhä uudelleen</span>
+        <span class="award-p"><span>So Jennie</span></span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
@@ -193,24 +183,42 @@
   <div class="spot-media"><img src="assets/splash-wide.webp" alt="French Bloom -kuohuviinipullo" loading="lazy"></div>
 </section>
 
-<!-- Tile pair -->
-<section class="tiles" aria-label="Nostot">
-  <a class="tile dark reveal" href="#suosituimmat">
-    <img src="assets/dark-dinner.webp" alt="Ohne Kater Cuvée Rot illallispöydässä" loading="lazy">
-    <h3>Ohne Kater Cuvée Rot.</h3>
-    <p>Myydyin punaviinimme.</p>
-    <div class="spot-ctas"><span class="btn btn-light btn-sm" data-add="6975">Osta – 17 €</span></div>
-  </a>
-  <a class="tile light reveal" href="#suosituimmat">
-    <img src="assets/spritz-pool.webp" alt="Varvaglione Spritz uima-altaan reunalla" loading="lazy">
-    <h3 style="color:var(--ink)">Spritz. Valmiina.</h3>
-    <p style="color:var(--ink)">Avaa. Kaada. Nauti.</p>
-    <div class="spot-ctas"><span class="btn btn-dark btn-sm" data-add="6105">Osta – 15 €</span></div>
-  </a>
+<!-- Three doors: each next step has its own page -->
+<section class="sec" aria-labelledby="h-next">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-sec" id="h-next">Mistä aloitat?</h2></div>
+    <div class="doors">
+      <a class="door reveal" href="loyda.html">
+        <img src="assets/toast.webp" alt="" loading="lazy">
+        <div class="door-copy">
+          <p class="door-k">3 kysymystä. 30 sekuntia.</p>
+          <h3 class="display d-m">Löydä juomasi.</h3>
+          <span class="btn btn-light btn-sm">Aloita</span>
+        </div>
+      </a>
+      <a class="door reveal" href="lahjat.html">
+        <img src="assets/gift.webp" alt="" loading="lazy">
+        <span class="door-badge" id="xmasBadge"></span>
+        <div class="door-copy">
+          <p class="door-k">Lahjakortti sähköpostiin 12 tunnissa.</p>
+          <h3 class="display d-m">Joululahjat.</h3>
+          <span class="btn btn-light btn-sm">Katso lahjat</span>
+        </div>
+      </a>
+      <a class="door reveal" href="cocktailit.html">
+        <img src="assets/c/limoncello-spritz.webp" alt="" loading="lazy">
+        <div class="door-copy">
+          <p class="door-k">Ilmaiset reseptit.</p>
+          <h3 class="display d-m">Sekoita itse.</h3>
+          <span class="btn btn-light btn-sm">Katso reseptit</span>
+        </div>
+      </a>
+    </div>
+  </div>
 </section>
 
 <!-- Brand promise -->
-<section class="brand-band" id="tarina" aria-labelledby="h-brand">
+<section class="brand-band" aria-labelledby="h-brand">
   <div class="wrap">
     <div class="brand-top reveal">
       <div class="brand-zero" aria-hidden="true">0%</div>
@@ -218,119 +226,8 @@
         <p class="eyebrow">Alkoholiton – anteeksipyytelemättä</p>
         <h2 class="display d-l" id="h-brand">Premium kuuluu<br>kaikille.</h2>
         <p class="lede">Vain parhaat alkoholittomat juomat. Ei kompromisseja.</p>
-        <ul class="pillars"><li>Vain premium</li><li>Palkitut tuottajat</li><li>Huippuravintoloiden valinta</li></ul>
+        <p class="story-link"><a class="link-apple light" href="tarina.html">Lue tarinamme ›</a></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Drink finder -->
-<section class="sec quiz" id="loyda" aria-labelledby="h-quiz">
-  <div class="wrap quiz-grid">
-    <div class="quiz-intro reveal">
-      <h2 class="display d-l" id="h-quiz">Löydä<br>juomasi.</h2>
-      <p class="lede">3 kysymystä. 30 sekuntia.</p>
-    </div>
-    <div class="quiz-card reveal" id="quiz" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- Bundles -->
-<section class="sec" id="paketit" aria-labelledby="h-bundles">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h-sec" id="h-bundles">Paketit</h2>
-      <a href="https://freespiritdrink.com/alkoholittomat-juomapaketit/" class="link-u">Kaikki paketit</a>
-    </div>
-    <div class="bundles" id="bundles"></div>
-  </div>
-</section>
-
-<!-- Christmas gifts -->
-<section class="gift" id="lahjat" aria-labelledby="h-gift">
-  <div class="gift-grid">
-    <div class="gift-media"><img src="assets/gift.webp" alt="Lahjapakattu kuohuviinipullo" loading="lazy"></div>
-    <div class="gift-copy">
-      <h2 class="display d-l" id="h-gift">Lahja, joka<br>muistetaan.</h2>
-      <div class="countdown" id="countdown" aria-label="Aikaa jouluun"></div>
-      <p class="gift-note" id="giftNote">Lahjakortti sähköpostiin 12 tunnissa.</p>
-      <div class="gift-cards" role="group" aria-label="Valitse lahjakortti">
-        <button class="gc" aria-pressed="false" data-gc="6788"><strong>30 €</strong></button>
-        <button class="gc" aria-pressed="false" data-gc="8293"><strong>65 €</strong></button>
-        <button class="gc" aria-pressed="true" data-gc="6787"><strong>100 €</strong><small>Suosituin</small></button>
-      </div>
-      <div class="gift-ctas">
-        <button class="btn btn-light" id="giftAdd">Lisää koriin</button>
-        <a class="btn btn-ghost-light" href="https://freespiritdrink.com/sober-santa-holiday-shop/">Kaikki lahjat</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Catalogue -->
-<section class="sec" id="valikoima" aria-labelledby="h-all">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="h-sec" id="h-all">Kaikki juomat</h2></div>
-    <div class="chips" id="chips" role="group" aria-label="Suodata"></div>
-    <div class="grid-products" id="grid"></div>
-    <div class="grid-more"><button class="btn btn-line" id="gridMore" type="button">Näytä kaikki</button></div>
-  </div>
-</section>
-
-<!-- Press -->
-<section class="press" aria-label="Mediassa">
-  <div class="wrap press-in">
-    <span class="press-label">Mediassa</span>
-    <div class="press-marquee"><div class="press-track" id="press"></div></div>
-  </div>
-</section>
-
-<!-- Cocktails -->
-<section class="sec" id="cocktailit" aria-labelledby="h-cock">
-  <div class="wrap sec-head">
-    <h2 class="h-sec" id="h-cock">Sekoita itse</h2>
-    <div class="rail-ctrl">
-      <button class="round" data-rail="railCocktails" data-dir="-1" aria-label="Edellinen"><svg><use href="#i-left"/></svg></button>
-      <button class="round" data-rail="railCocktails" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
-    </div>
-  </div>
-  <div class="rail rail-cocktails" id="railCocktails"></div>
-</section>
-
-<!-- Store + tastings -->
-<section class="sec" id="maistelut" style="padding-top:0" aria-labelledby="h-visit">
-  <div class="wrap">
-    <h2 class="sr-only" id="h-visit">Myymälä ja maistelut</h2>
-    <div class="visit">
-      <a class="visit-card reveal" href="https://freespiritdrink.com/">
-        <img src="assets/store.webp" alt="Free Spirit -myymälä Fabianinkadulla Helsingissä" loading="lazy">
-        <div class="visit-copy">
-          <h3 class="display d-m">Tule maistamaan.</h3>
-          <p>Fabianinkatu 31, Helsinki.</p>
-          <span class="btn btn-light btn-sm">Aukioloajat</span>
-        </div>
-      </a>
-      <a class="visit-card reveal" href="https://freespiritdrink.com/">
-        <img src="assets/tasting.webp" alt="Mies maistaa punaviiniä" loading="lazy">
-        <div class="visit-copy">
-          <h3 class="display d-m">Varaa maistelu.</h3>
-          <p>Ystäville tai työporukalle.</p>
-          <span class="btn btn-light btn-sm">Katso päivät</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Founder -->
-<section class="sec" style="padding-top:0" aria-labelledby="h-story">
-  <div class="wrap story">
-    <img src="assets/founder.webp" alt="Free Spiritin perustaja" loading="lazy" class="reveal">
-    <div class="reveal">
-      <h2 class="display d-l" id="h-story">Ylpeästi<br>alkoholiton.</h2>
-      <blockquote>”…en näe syytä, miksi alkoholittomille asiakkaille tarjottaisiin koskaan mitään muuta kuin premium-laatua.”</blockquote>
-      <cite>Jenny Rostain, perustaja</cite>
-      <p class="story-link"><a class="link-apple" href="https://freespiritdrink.com/free-spirit-tarina/">Lue tarinamme ›</a></p>
     </div>
   </div>
 </section>
@@ -344,7 +241,7 @@
     </div>
     <div>
       <form id="clubForm" novalidate>
-        <label class="sr-only" for="clubEmail">Sähköposti</label>
+        <label class="sr-only" for="clubEmail"><span>Sähköposti</span></label>
         <input id="clubEmail" type="email" placeholder="Sähköpostiosoite" autocomplete="email" required>
         <button class="btn btn-dark" type="submit">Liity</button>
       </form>
@@ -352,101 +249,9 @@
     </div>
   </div>
 </section>
-
-<!-- B2B -->
-<section class="sec-tight b2b" aria-labelledby="h-b2b">
-  <div class="wrap b2b-in">
-    <div>
-      <h2 class="h-sec" id="h-b2b">Ravintoloille ja yrityksille</h2>
-      <p>B2B-hinnat ja lahjapaketit.</p>
-    </div>
-    <a class="btn btn-aqua" href="https://freespiritdrink.com/">Pyydä hinnasto</a>
-  </div>
-</section>
-
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div><h4>Kauppa</h4><ul>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-still-viinit/">Viinit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-kuohuviinit/">Kuohuviinit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-spiritit/">Spiritit</a></li>
-        <li><a href="https://freespiritdrink.com/alkoholittomat-juomapaketit/">Paketit</a></li>
-        <li><a href="https://freespiritdrink.com/lahjat/">Lahjat</a></li></ul></div>
-      <div><h4>Apua</h4><ul>
-        <li><a href="https://freespiritdrink.com/">Tilaus ja toimitus</a></li>
-        <li><a href="https://freespiritdrink.com/">Palautukset</a></li>
-        <li><a href="https://freespiritdrink.com/">Ota yhteyttä</a></li>
-        <li><a href="https://freespiritdrink.com/">Oma tili</a></li></ul></div>
-      <div><h4>Free Spirit</h4><ul>
-        <li><a href="https://freespiritdrink.com/">Tarinamme</a></li>
-        <li><a href="https://freespiritdrink.com/">Myymälä</a></li>
-        <li><a href="https://freespiritdrink.com/">Maistelut</a></li>
-        <li><a href="https://freespiritdrink.com/">B2B & HoReCa</a></li></ul></div>
-      <div><h4>Seuraa</h4><ul>
-        <li><a href="https://www.instagram.com/">Instagram</a></li>
-        <li><a href="https://www.facebook.com/">Facebook</a></li>
-        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-        <li><a href="https://www.tiktok.com/">TikTok</a></li></ul></div>
-      <div><h4>Free Spirit Drinks Oy</h4><ul style="color:#a1a1a6">
-        <li>Fabianinkatu 31, 00100 Helsinki</li>
-        <li><a href="mailto:contact@freespiritdrink.com">contact@freespiritdrink.com</a></li>
-        <li><a href="tel:+358406617057">+358 40 661 7057</a></li>
-</ul></div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Free Spirit. Intoxicatingly exceptional non‑alcoholic options™</span>
-      <span>* Wolt-toimitus Helsingin alueella. Konseptisivu – tilaukset ohjataan freespiritdrink.com-kauppaan.</span>
-    </div>
-  </div>
-</footer>
-
-<!-- Cart drawer -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Ostoskori" aria-hidden="true">
-  <div class="drawer-head">
-    <h2>Ostoskori</h2>
-    <button class="icon-btn" id="drawerClose" aria-label="Sulje"><svg><use href="#i-x"/></svg></button>
-  </div>
-  <div class="ship" id="ship"><p id="shipMsg"></p><div class="ship-bar"><i id="shipBar"></i></div></div>
-  <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot" id="drawerFoot"></div>
-</aside>
-
-<!-- Mobile nav -->
-<div class="mnav" id="mnav" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <span class="logo">free spirit <b>0%</b></span>
-    <button class="icon-btn" id="mnavClose" aria-label="Sulje"><svg><use href="#i-x"/></svg></button>
-  </div>
-  <ul>
-    <li><a href="#suosituimmat">Suosituimmat <span>›</span></a></li>
-    <li><a href="#loyda">Löydä juomasi <span>›</span></a></li>
-    <li><a href="#valikoima">Kaikki juomat <span>›</span></a></li>
-    <li><a href="#paketit">Paketit <span>›</span></a></li>
-    <li><a href="#lahjat">Joululahjat <span>›</span></a></li>
-    <li><a href="#cocktailit">Cocktailit <span>›</span></a></li>
-    <li><a href="#maistelut">Myymälä <span>›</span></a></li>
-    <li><a href="#tarina">Tarinamme <span>›</span></a></li>
-  </ul>
-  <div class="lang lang-m" id="langSwitchM" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">Suomi</button><button data-lang="en" aria-pressed="false" lang="en">English</button></div>
-  <div class="mnav-cta">
-    <a class="btn btn-dark btn-block" href="#loyda">Löydä juomasi</a>
-    <a class="btn btn-line btn-block" href="https://freespiritdrink.com/">Kirjaudu</a>
-  </div>
-</div>
-
-<!-- Mobile sticky CTA -->
-<div class="mbar" id="mbar">
-  <a class="btn btn-line" href="#loyda">Löydä juomasi</a>
-  <button class="btn btn-dark" id="mbarCart">Ostoskori</button>
-</div>
-
-<!-- Toast -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div id="bottom-slot"></div>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>

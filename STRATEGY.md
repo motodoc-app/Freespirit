@@ -39,22 +39,46 @@ From the brand's own story page ([free-spirit-tarina](https://freespiritdrink.co
 - Everyday Finnish, the way friends talk ("Kaikki mukaan.", "Ei selityksiä. Vain kippis."). No jargon such as "premium plus" or "sober curious".
 - No emojis, no invented numbers (the quiz no longer shows "98 % match"), no claims we can't back up.
 
-## Page flow (feeling first, then products)
-1. **Hero slideshow.** Four slides, one feeling each:
-   "Kaikki maku. Nolla prosenttia." → "Kuplia jouluun." → "Kaikki mukaan." → "Hyvä ilta. Parempi aamu."
-   Nike-style progress tabs, a new slide every 6 s, a pause button, swipe and arrow keys, and no autoplay with `prefers-reduced-motion`.
-2. Trust strip: four facts, one line each.
-3. Bestsellers. Cards show one label, the name, the type and the price (plus ≈ € / lasi). No descriptions.
-4. **"Mikä on sinun syysi?"** Six photos, one word each: Odotat. Treenaat. Saunot. Kokkaat. Juhlit. Haluat vain.
-   Each one opens the matching drinks.
-5. French Bloom spotlight → two product tiles.
-6. Brand promise: "Premium kuuluu kaikille." with three ticks.
-7. Drink finder (3 questions, no emojis) → bundles → Christmas gifts.
-8. All drinks: the 8 most popular first, then a "Näytä kaikki" button.
-9. Press → cocktails → store and tastings → founder quote → 0% Club → B2B.
+## Site structure: a short landing page, one job per sub-page
+The landing page only sells the feeling and points to the next step. Each call to action opens its own page,
+so nothing on the landing page competes with anything else.
 
-Cut in this round, because they repeated other blocks: the manifesto image band, the moments rail, the numbers row,
-the spotlight fact row, the quiz bullets, two hero slides and every eyebrow and sub-line that only restated its headline.
+| Page | Job | Reached from |
+|---|---|---|
+| `index.html` | Feeling first, then one clear next step | – |
+| `juomat.html` | Shop: filter chips, search, bundles (`?f=` and `?q=` in the URL) | "Osta nyt", "Katso kaikki", the reason tiles, the awards, header search |
+| `loyda.html` | Drink finder: 3 questions, photo answers, 3 picks, add all | "Löydä juomasi" (hero, door card, mobile bar, empty bag) |
+| `lahjat.html` | Christmas gifts: countdown, gift cards, ready-wrapped sets, corporate gifts | Hero slide 2, door card with "N päivää jouluun" |
+| `cocktailit.html` | Free recipes, ingredients to the bag in one click | Door card "Sekoita itse." |
+| `tarina.html` | Brand promise, founder, press, store and tastings, B2B | Brand band "Lue tarinamme" |
+| `yhteystiedot.html` | Store, opening hours and special hours, contacts, B2B, contact form | Header, footer |
+
+The header, footer, cart drawer, mobile menu and toast live in `js/layout.js`, so every page shares them.
+The bag and the language choice carry over between pages (localStorage).
+
+## Landing page flow
+1. **Hero slideshow.** Four slides, one feeling each. The caption sits where the photo has room:
+   - "free spirit 0%" + "Kaikki maku. Nolla prosenttia." (left, middle)
+   - "Kuplia jouluun." (left, middle)
+   - "Kaikki mukaan." on its own panel beside the photo, so no face is covered
+   - "Hyvä ilta. Parempi aamu." as a before / after split: Saturday night next to Sunday morning
+   Dots and left / right arrows bottom right, a small pause button, swipe and arrow keys, a new slide every 6 s,
+   and no autoplay with `prefers-reduced-motion`.
+2. **Social proof line.** One row that drifts slowly left; it can be dragged, swiped or wheeled by hand.
+3. Bestsellers rail.
+4. **"Mikä on sinun syysi?"** Six photos, one word each; each opens the shop already filtered.
+5. **Awards.** A slow, hand-scrollable row of jury awards (sources below).
+6. French Bloom spotlight.
+7. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").
+8. Brand promise → 0% Club.
+
+### Award sources (from the product descriptions in the Free Spirit store)
+- Noughty Sparkling Chardonnay: The New York Times' best alcohol-free sparkling wine, 2023–2026.
+- Noughty Sparkling Rosé: The New York Times' best alcohol-free sparkling rosé.
+- Botaniets Original: gold at the World Drinks Awards, silver at the New York International Spirits Competition.
+- French Bloom: official alcohol-free drinks partner of the Michelin Guide and Formula 1.
+- Prima Pavé Blanc de Blancs: a favourite of Michelin Guide restaurants.
+- So Jennie: keeps winning awards from leading international juries.
 
 ## Reframing
 | Before | After | Why |
@@ -62,7 +86,7 @@ the spotlight fact row, the quiz bullets, two hero slides and every eyebrow and 
 | A hero for one segment (hangovers) | 4 slides, one feeling each | Everyone sees themselves in the first 10 seconds |
 | "Alcohol-free" as a lack | "Kaikki maku. Nolla prosenttia." | You get everything you want and leave out one thing |
 | 17 € a bottle | "≈ 2,83 € / lasi" on wine and sparkling cards | Per-glass pricing makes premium feel small. It assumes 750 ml poured as 6 × 125 ml |
-| 27 products in one block | 8 bestsellers + "Näytä kaikki" | Less choice overload |
+| One long page with everything | A short landing page + 6 sub-pages | One job per page, less to scan, every CTA has a clear destination |
 | Generic founder line | The founder's own words on quality | Authority in her voice |
 
 ## Design system
