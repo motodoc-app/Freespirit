@@ -185,10 +185,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0 var(--gutter) clamp(36px, 6vh, 64px);
 }
 .hero-copy::before { content: ""; position: absolute; inset: -40% 0 0; background: radial-gradient(60% 55% at 50% 60%, rgba(0,0,0,.38), transparent 70%); z-index: -1; pointer-events: none; }
-.hero-copy h1 .line { display: block; }
-.hero-copy h1 .line span { display: inline-block; opacity: 0; transform: translateY(30px); transition: transform 1s var(--ease), opacity 1s var(--ease); }
-.hero.is-in .hero-copy h1 .line span { transform: none; opacity: 1; }
-.hero.is-in .hero-copy h1 .line:nth-child(2) span { transition-delay: .12s; }
+.hero-copy h1 .hl { display: block; }
+.hero-copy h1 .hl span { display: inline-block; opacity: 0; transform: translateY(30px); transition: transform 1s var(--ease), opacity 1s var(--ease); }
+.hero.is-in .hero-copy h1 .hl span { transform: none; opacity: 1; }
+.hero.is-in .hero-copy h1 .hl:nth-child(2) span { transition-delay: .12s; }
 .hero-sub { max-width: 560px; margin: 18px auto 26px; font-size: clamp(16px, 1.4vw, 19px); opacity: .95; }
 .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .hero-proof { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 22px; font-size: 13px; opacity: .92; flex-wrap: wrap; }
@@ -587,5 +587,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
-  .hero-copy h1 .line span { transform: none; opacity: 1; }
+  .hero-copy h1 .hl span { transform: none; opacity: 1; }
 }
