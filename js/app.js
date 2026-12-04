@@ -24,7 +24,7 @@
   const L = (p, f) => (lang === "en" && FS.EN_P[p.id] && FS.EN_P[p.id][f] != null) ? FS.EN_P[p.id][f] : p[f];
 
   /* Static text: Finnish lives in the HTML; English is looked up by the Finnish innerHTML. */
-  const DYN = ["railBest", "railMoments", "railCocktails", "bundles", "chips", "grid", "quiz", "countdown", "drawerBody", "drawerFoot", "shipMsg", "toast", "press", "cartCount", "mbarCart", "langSwitch", "langSwitchM"];
+  const DYN = ["railBest", "railMoments", "railCocktails", "bundles", "chips", "grid", "quiz", "countdown", "drawerBody", "drawerFoot", "shipMsg", "toast", "press", "cartCount", "mbarCart", "langSwitch", "langSwitchM", "gridMore"];
   const norm = s => s.replace(/\s+/g, " ").trim();
   const textNodes = [], attrNodes = [];
   (function collect(el) {
@@ -85,15 +85,14 @@
   function badgeHTML(p) {
     const b = [];
     if (p.reg) b.push(`<span class="badge badge-sale">−${Math.round((1 - p.price / p.reg) * 100)}${lang === "en" ? "" : " "}%</span>`);
-    if (p.rank && p.rank <= 3) b.push(`<span class="badge badge-dark">${t("bestseller")}</span>`);
     return b.join("");
   }
   // [CRO: price reframing] A 750 ml bottle pours ~6 glasses (125 ml): "17 €" becomes "≈ 2,83 € / lasi".
   const perGlass = p => (p.cat === "viinit" || p.cat === "kuohuviinit") ? `<span class="pg">${t("perGlass", eur(p.price / 6))}</span>` : "";
   function card(p) {
     const flagTxt = L(p, "flag");
-    const flag = p.reg ? `<p class="pcard-flag">${t("sale")}</p>` : flagTxt ? `<p class="pcard-flag neutral">${flagTxt}</p>` : "";
-    const note = L(p, "note");
+    const flag = p.reg ? `<p class="pcard-flag">${t("sale")}</p>` : flagTxt ? `<p class="pcard-flag neutral">${flagTxt}</p>`
+      : p.rank <= 3 ? `<p class="pcard-flag neutral">${t("bestseller")}</p>` : "";
     return `<article class="pcard">
       <a class="pcard-media" href="${FS.url(p)}" aria-label="${fullName(p)}">
         <div class="pcard-badges">${badgeHTML(p)}</div>
@@ -104,7 +103,6 @@
         ${flag}
         <h3 class="pcard-name">${fullName(p)}</h3>
         <p class="pcard-type">${L(p, "type")}</p>
-        ${note ? `<p class="pcard-note">${note}</p>` : ""}
         <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}${perGlass(p)}</div>
       </div>
     </article>`;
@@ -116,18 +114,13 @@
   const mom = m => lang === "en" ? FS.EN_MOMENTS[m.key] : m;
   function renderRails() {
     $("#railBest").innerHTML = best.map(card).join("");
-    $("#railMoments").innerHTML = FS.moments.map(m => `
-      <a class="moment" href="#valikoima" data-moment="${m.key}">
-        <img src="assets/${m.img}.webp" alt="" loading="lazy">
-        <div class="moment-copy"><p>${mom(m).kicker}</p><h3 class="display d-m">${mom(m).title}</h3><span class="btn btn-light btn-sm">${t("shopNow")}</span></div>
-      </a>`).join("");
     $("#railCocktails").innerHTML = FS.cocktails.map((c, i) => {
       const total = c.items.reduce((s, id) => s + P[id].price, 0);
       const tx = lang === "en" ? FS.EN_COCKTAILS[i] : c;
       return `<article class="cocktail">
         <img src="assets/c/${c.img}.webp" alt="${tx.name}" loading="lazy">
         <div class="cocktail-body">
-          <h3>${tx.name}</h3><p>${tx.desc} · ${c.time}</p>
+          <h3>${tx.name}</h3>
           <div class="row"><span>${t("ingredients", eur(total))}</span><button class="btn btn-dark btn-sm" data-recipe="${i}">${t("buyIngredients")}</button></div>
         </div></article>`;
     }).join("");
@@ -149,9 +142,9 @@
 
   /* ================= Bundles [CRO: anchoring + decoy, middle option featured] ================= */
   const bundleDefs = [
-    { id: 6906, tag: "Säästä 5 €", perks: ["2 × Grand Cuvée", "Sommelierien suosikki", "Täydellinen juhlaan"] },
-    { id: 9114, tag: "Suosituin", featured: true, perks: ["Koko spritz-ilta valmiina", "1 × Bella Limoncello", "2 × Noughty kuohuviini", "Ilmainen toimitus"] },
-    { id: 7268, tag: "3 pulloa", perks: ["Ravintoloiden suosimat", "Kolme eri tyyliä", "Ilmainen toimitus"] }
+    { id: 6906, tag: "Säästä 5 €", perks: ["2 pulloa kuohuvaa", "Juhliin"] },
+    { id: 9114, tag: "Suosituin", featured: true, perks: ["Valmis spritz-ilta", "Ilmainen toimitus"] },
+    { id: 7268, tag: "3 pulloa", perks: ["Kolme punaviiniä", "Ruoan kanssa"] }
   ];
   function renderBundles() {
     $("#bundles").innerHTML = bundleDefs.map(d => {
@@ -162,7 +155,6 @@
         <img src="${FS.img(p)}" alt="${title}" loading="lazy">
         <div class="bundle-body">
           <h3>${title}</h3>
-          <p class="bundle-sub">${L(p, "note")}</p>
           <ul>${x.perks.map(v => `<li>${v}</li>`).join("")}</ul>
           <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}</div>
           <button class="btn ${d.featured ? "btn-aqua" : "btn-dark"} btn-block" data-add="${p.id}">${t("addToBag")}</button>
@@ -180,7 +172,8 @@
     ...FS.moments.map(m => ({ k: "m-" + m.key, label: () => mom(m).title, fn: p => p.moment.includes(m.key), hidden: true }))
   ];
   const catalogue = FS.products.filter(p => !p.mini && !p.gc);
-  let activeFilter = "all", query = "";
+  let activeFilter = "all", query = "", showAll = false;
+  const GRID_N = 8; // Nike-style: a short, curated grid first; everything one tap away
   function renderChips() {
     $("#chips").innerHTML = filters.filter(f => !f.hidden || f.k === activeFilter).map(f => {
       const n = catalogue.filter(f.fn).length;
@@ -193,9 +186,12 @@
     const q = query.trim().toLowerCase();
     const hay = p => `${p.brand} ${p.name} ${p.type} ${p.note || ""} ${L(p, "type")} ${L(p, "note") || ""} ${L(p, "name")}`.toLowerCase();
     const list = catalogue.filter(f.fn).filter(p => !q || hay(p).includes(q)).sort((a, b) => a.rank - b.rank);
-    $("#grid").innerHTML = list.length ? list.map(card).join("") :
+    const cut = !showAll && activeFilter === "all" && !q && list.length > GRID_N;
+    const more = $("#gridMore"); more.hidden = !cut; more.textContent = t("showAll", list.length);
+    $("#grid").innerHTML = list.length ? (cut ? list.slice(0, GRID_N) : list).map(card).join("") :
       `<p style="grid-column:1/-1;color:var(--muted)">${t("noHits", esc(q))} <a class="link-u" href="#loyda">${t("tryFinder")}</a></p>`;
   }
+  $("#gridMore").addEventListener("click", () => { showAll = true; renderGrid(); track("show_all", {}); });
   $("#chips").addEventListener("click", e => {
     const b = e.target.closest("[data-filter]"); if (!b) return;
     activeFilter = b.dataset.filter; renderChips(); renderGrid();
@@ -233,19 +229,18 @@
       quiz.innerHTML = `${prog}
         <p class="quiz-step-label">${t("qOf", step + 1, Q.length)}</p>
         <h3 class="quiz-q">${q.label}</h3>
-        <div class="quiz-opts">${q.opts.map(([v, e, ti, s]) => `<button class="quiz-opt ${ans[q.key] === v ? "sel" : ""}" data-v="${v}"><span class="e" aria-hidden="true">${e}</span><b>${ti}</b><small>${s}</small></button>`).join("")}</div>
-        <div class="quiz-foot">${step ? `<button class="quiz-back" data-back>${t("back")}</button>` : "<span></span>"}<span style="color:#a1a1a6;font-size:13px">${t("eta")[step]}</span></div>`;
+        <div class="quiz-opts">${q.opts.map(([v, e, ti, s]) => `<button class="quiz-opt ${ans[q.key] === v ? "sel" : ""}" data-v="${v}"><b>${ti}</b></button>`).join("")}</div>
+        <div class="quiz-foot">${step ? `<button class="quiz-back" data-back>${t("back")}</button>` : "<span></span>"}</div>`;
       return;
     }
     const picks = FS.products.filter(p => !p.mini && !p.gc).map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).slice(0, 3).map(x => x.p);
     const total = picks.reduce((s, p) => s + p.price, 0);
-    const pct = [98, 94, 91];
     quiz.innerHTML = `${prog}
       <p class="quiz-step-label">${t("done")}</p>
       <h3 class="quiz-q">${t("yourThree")}</h3>
       <div class="quiz-results">${picks.map((p, i) => `
         <div class="qr-item"><img src="${FS.img(p)}" alt="">
-          <div><span class="match">${t("match", pct[i])}</span><b>${fullName(p)}</b><small>${L(p, "note") || L(p, "type")}</small></div>
+          <div><b>${fullName(p)}</b><small>${L(p, "type")}</small></div>
           <div style="text-align:right"><div class="p">${eur(p.price)}</div><button class="btn btn-light btn-sm" style="margin-top:6px;height:32px;padding:0 12px" data-add="${p.id}">${t("add")}</button></div>
         </div>`).join("")}</div>
       <div class="quiz-total"><span>${t("setTotal", picks.length)}</span><strong>${eur(total)}</strong></div>
@@ -445,7 +440,7 @@
      animation therefore pauses the slideshow. WCAG 2.2.2: visible pause button, pause on
      keyboard focus/hover over the copy, no autoplay with prefers-reduced-motion. */
   const hero = $("#hero"), slides = $$(".slide", hero), tabs = $$(".hero-tab", hero), pauseBtn = $("#heroPause");
-  const SLIDE_MS = 7000, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SLIDE_MS = 6000, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   hero.style.setProperty("--slide-ms", SLIDE_MS + "ms");
   let cur = 0, userPaused = reduce, hovering = false, focused = false, offscreen = false;
   if (reduce) hero.classList.add("no-auto");

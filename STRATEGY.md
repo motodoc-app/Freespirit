@@ -33,26 +33,37 @@ From the brand's own story page ([free-spirit-tarina](https://freespiritdrink.co
 - Only premium and premium-plus products; exclusive rights to leading producers' most-awarded drinks → the three pillars.
 - Jenny Rostain's own words on premium quality → founder quote. The English version is marked "translated from Finnish".
 
-## Page flow (sizzle first, then steak)
-1. **Hero slideshow.** Six slides, one emotion each, so every visitor finds a slide for themselves:
-   Free Spirit 0 % (brand) → Christmas → "Kaikilla on paikka pöydässä" (inclusion) → "Sama ilta. Parempi aamu." → winter sauna → New Year / Dry January.
-   It has Nike-style labelled progress tabs and auto-advances every 7 s. It pauses on hover over the copy, on keyboard focus, when off-screen and
-   when the tab is hidden. There is a visible pause/play button (WCAG 2.2.2), swipe and arrow keys, and no autoplay with `prefers-reduced-motion`.
-2. Trust strip (brand ice).
-3. **"Sinun syysi. Sinun lasisi."** An 8-tile reason mosaic: Odotat, Ajat kotiin, Treenaat, Nukut paremmin, Isännöit,
-   Pidät tauon, Rakastat viiniä, and "Ei syytä. Haluat vain." Each tile pre-filters the catalogue or opens the finder.
-4. Bestsellers → French Bloom spotlight → tile pair.
-5. **Brand band** (deep teal, outlined 0%): premium is a basic right, three pillars, numbers.
-6. Moments rail → drink finder → bundles → Christmas gifts → catalogue → manifesto → press → cocktails → store → founder → club → B2B.
+## Copy rules (Nike: few words, one idea, one action)
+- A headline is 2–4 plain words. At most one short line under it. One button.
+- One idea per block. If two blocks say the same thing, cut one.
+- Everyday Finnish, the way friends talk ("Kaikki mukaan.", "Ei selityksiä. Vain kippis."). No jargon such as "premium plus" or "sober curious".
+- No emojis, no invented numbers (the quiz no longer shows "98 % match"), no claims we can't back up.
+
+## Page flow (feeling first, then products)
+1. **Hero slideshow.** Four slides, one feeling each:
+   "Kaikki maku. Nolla prosenttia." → "Kuplia jouluun." → "Kaikki mukaan." → "Hyvä ilta. Parempi aamu."
+   Nike-style progress tabs, a new slide every 6 s, a pause button, swipe and arrow keys, and no autoplay with `prefers-reduced-motion`.
+2. Trust strip: four facts, one line each.
+3. Bestsellers. Cards show one label, the name, the type and the price (plus ≈ € / lasi). No descriptions.
+4. **"Mikä on sinun syysi?"** Six photos, one word each: Odotat. Treenaat. Saunot. Kokkaat. Juhlit. Haluat vain.
+   Each one opens the matching drinks.
+5. French Bloom spotlight → two product tiles.
+6. Brand promise: "Premium kuuluu kaikille." with three ticks.
+7. Drink finder (3 questions, no emojis) → bundles → Christmas gifts.
+8. All drinks: the 8 most popular first, then a "Näytä kaikki" button.
+9. Press → cocktails → store and tastings → founder quote → 0% Club → B2B.
+
+Cut in this round, because they repeated other blocks: the manifesto image band, the moments rail, the numbers row,
+the spotlight fact row, the quiz bullets, two hero slides and every eyebrow and sub-line that only restated its headline.
 
 ## Reframing
 | Before | After | Why |
 |---|---|---|
-| A hero for one segment (hangovers) | 6-slide hero, one emotion each | Everyone sees themselves in the first 10 seconds |
-| "Alcohol-free" as a lack | "Alkoholiton. Anteeksipyytelemättä." | Pride and identity instead of apology |
-| 17 € a bottle | "≈ 2,83 € / lasi" on wine and sparkling cards | Per-glass framing makes premium feel small; it assumes 750 ml at 6 × 125 ml |
-| Generic founder line | The founder's real quote on quality | Authority and conviction in her own words |
-| Christmas red | Brand teal and aqua throughout | One recognisable Free Spirit look |
+| A hero for one segment (hangovers) | 4 slides, one feeling each | Everyone sees themselves in the first 10 seconds |
+| "Alcohol-free" as a lack | "Kaikki maku. Nolla prosenttia." | You get everything you want and leave out one thing |
+| 17 € a bottle | "≈ 2,83 € / lasi" on wine and sparkling cards | Per-glass pricing makes premium feel small. It assumes 750 ml poured as 6 × 125 ml |
+| 27 products in one block | 8 bestsellers + "Näytä kaikki" | Less choice overload |
+| Generic founder line | The founder's own words on quality | Authority in her voice |
 
 ## Design system
 - **Brand palette:** sampled from freespiritdrink.com. `--deep #152c2e` (header teal), `--ink #0f1a1b`, `--aqua #a7dddd`,
@@ -65,20 +76,20 @@ From the brand's own story page ([free-spirit-tarina](https://freespiritdrink.co
 ## Psychological triggers (all honest, all based on real data)
 | Trigger | Where |
 |---|---|
-| Emotional contrast / future self | Hero slide "Sama ilta. Parempi aamu." (Saturday 23.40 → Sunday 07.15) |
-| Self-identification / inclusion | Hero slides for different lives and the "Sinun syysi" mosaic: no explanations needed |
-| Seasonal relevance | Christmas, winter sauna and New Year / Dry January slides |
+| Emotional contrast / future self | Hero slide "Hyvä ilta. Parempi aamu." |
+| Self-identification / inclusion | "Kaikki mukaan." slide and the "Mikä on sinun syysi?" photos |
+| Seasonal relevance | Christmas slide, gift countdown, sauna and celebration tiles |
 | Price reframing | "≈ x € / lasi" on 750 ml wines and sparkling wines |
-| Social proof | 50 000+ customers, Bestseller badges, "Mitä Suomi juo nyt" ranking |
-| Authority | Star restaurants, Michelin Guide & F1 partner (French Bloom), press marquee |
-| Choice simplification + commitment | 3-question drink finder → 3 picks → "Lisää kaikki koriin" |
+| Social proof | 50 000+ customers, Bestseller labels, the Suosituimmat rail |
+| Authority | Top restaurants, Michelin Guide partner (French Bloom), press marquee, founder quote |
+| Choice simplification + commitment | 3-question drink finder → 3 picks → "Lisää kaikki koriin"; catalogue shows 8 first |
 | Goal gradient | Free-shipping progress bar in the cart, the toast and the quiz result |
 | Gap-closer upsell (AOV) | The cart suggests the cheapest item that unlocks free shipping |
 | Anchoring + decoy | 3 bundles; the featured middle one is dark; real strike-through prices |
 | Loss aversion / savings | Real sale prices (So Jennie −29 %, Abstinence −50 %) and "Säästät" in the cart |
 | Honest urgency | Countdown to Christmas Eve, plus the e-gift card arriving within 12 h |
 | Reciprocity | Free cocktail recipes, each with an "Osta ainekset" one-click basket |
-| Identity / belonging | "Alkoholiton. Anteeksipyytelemättä.", "Premium on perusoikeus.", "Ylpeästi alkoholiton", 0% Club |
+| Identity / belonging | "Alkoholiton – anteeksipyytelemättä", "Premium kuuluu kaikille.", "Ylpeästi alkoholiton", 0% Club |
 | Endowment | The add-to-cart toast shows the bottle and the progress to free shipping |
 
 ## To confirm with the client before launch
@@ -89,7 +100,7 @@ From the brand's own story page ([free-spirit-tarina](https://freespiritdrink.co
       Store API (`/wp-json/wc/store/v1/cart/add-item`) so the whole basket carries over.
 - [ ] Wire `track()` (dataLayer) to GA4 and the Meta pixel.
 - [ ] Lifestyle photos are AI concept images: the earlier sample plus new ones for the Christmas, inclusion,
-      winter sauna and New Year slides (`assets/xmas|together|expecting|sauna-winter|nye.webp`). Replace them with a real shoot
+      sauna and celebration photos (`assets/xmas|together|expecting|sauna-winter|nye.webp`). Replace them with a real shoot
       before launch. Product and store images belong to Free Spirit.
 - [ ] Confirm every per-glass bottle is 750 ml (So Jennie included). The calculation is in `perGlass()` in `js/app.js`.
 - [ ] Get Jenny Rostain's approval to use her quote on the homepage, and for the English translation.
