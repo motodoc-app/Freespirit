@@ -67,13 +67,14 @@ The bag and the language choice carry over between pages (localStorage).
    - "Hyvä ilta. Parempi aamu." as a before / after split: Saturday night next to Sunday morning
    Dots and left / right arrows bottom right, a small pause button, swipe and arrow keys, a new slide every 6 s,
    and no autoplay with `prefers-reduced-motion`.
-2. **Social proof line.** One row that drifts slowly left; it can be dragged, swiped or wheeled by hand.
+2. **Social proof line.** One row that drifts slowly left to right; it can be dragged, swiped or wheeled by hand.
 3. Bestsellers rail.
-4. **"Mikä on sinun syysi?"** Six photos, one word each; each opens the shop already filtered.
-5. **Awards.** A slow, hand-scrollable row of jury awards (sources below).
-6. French Bloom spotlight.
-7. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").
-8. Brand promise → 0% Club.
+4. **"Miksi alkoholiton?"** Six photos, one word each; each opens the shop already filtered.
+5. **"Valmiina pöytään."** Five photos of the bottles in their setting (dinner, pool, snow, forest), caption bottom left so the bottle stays visible, and a one-tap "Osta" button with the price on each.
+6. **Awards.** A logo-style marquee (New York Times, Michelin Guide, World Drinks Awards, Formula 1, NYISC, Michelin restaurants) that moves slowly left to right, with the winning drink under each logo. Pauses on hover; can be dragged or swiped. Sources below.
+7. French Bloom spotlight.
+8. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").
+9. Brand promise → 0% Club.
 
 ### Award sources (from the product descriptions in the Free Spirit store)
 - Noughty Sparkling Chardonnay: The New York Times' best alcohol-free sparkling wine, 2023–2026.
@@ -104,7 +105,7 @@ The bag and the language choice carry over between pages (localStorage).
 | Trigger | Where |
 |---|---|
 | Emotional contrast / future self | Hero slide "Hyvä ilta. Parempi aamu." |
-| Self-identification / inclusion | "Kaikki mukaan." slide and the "Mikä on sinun syysi?" photos |
+| Self-identification / inclusion | "Kaikki mukaan." slide and the "Miksi alkoholiton?" photos |
 | Seasonal relevance | Christmas slide, gift countdown, sauna and celebration tiles |
 | Price reframing | "≈ x € / lasi" on 750 ml wines and sparkling wines |
 | Social proof | 50 000+ customers, Bestseller labels, the Suosituimmat rail |

@@ -305,7 +305,26 @@ FS.EN = {
     "Lue tilaus- ja toimitusehdot ›": "Read the terms of sale ›",
     "Kysyttävää?": "Questions?",
     "Vastaamme päivän sisällä.": "We answer within a day.",
-    "Ota yhteyttä": "Contact us"
+    "Ota yhteyttä": "Contact us",
+    "Miksi alkoholiton?": "Why alcohol-free?",
+    "Valmiina pöytään": "Ready for the table",
+    "Myydyin punaviinimme.": "Our best-selling red.",
+    "Spritz. Valmiina.": "Spritz. Ready.",
+    "Avaa. Kaada. Nauti.": "Open. Pour. Enjoy.",
+    "Sommelierien suosikki.": "A sommelier favourite.",
+    "Tammi, vanilja, lämpö.": "Oak, vanilla, warmth.",
+    "Kuohuva tee ruoalle.": "Sparkling tea for food.",
+    "Paras alkoholiton kuohuviini ja roséekuohuviini · Noughty": "Best alcohol-free sparkling wine and sparkling rosé · Noughty",
+    "Virallinen alkoholiton juomakumppani · French Bloom": "Official alcohol-free drinks partner · French Bloom",
+    "Kultaa · Botaniets Original": "Gold · Botaniets Original",
+    "Hopeaa · Botaniets Original": "Silver · Botaniets Original",
+    "MICHELIN<small>RAVINTOLAT</small>": "MICHELIN<small>RESTAURANTS</small>",
+    "Ravintoloiden suosikki · Prima Pavé": "A restaurant favourite · Prima Pavé",
+    "Osta – 26 €": "Buy – €26",
+    "Osta – 35 €": "Buy – €35",
+    "Osta – 23 €": "Buy – €23",
+    "Osta – 17 €": "Buy – €17",
+    "Osta – 15 €": "Buy – €15"
   },
   attr: {
     "Tiedotteet": "Announcements",
@@ -338,7 +357,12 @@ FS.EN = {
     "Yhteystiedot": "Contact",
     "Edut yrityksille": "Benefits for businesses",
     "Toimitus lyhyesti": "Delivery at a glance",
-    "Mies smokissa siemaisee kuohuvaa lasista": "A man in a tuxedo sipping sparkling wine"
+    "Mies smokissa siemaisee kuohuvaa lasista": "A man in a tuxedo sipping sparkling wine",
+    "Ohne Kater Cuvée Rot illallispöydässä": "Ohne Kater Cuvée Rot on a dinner table",
+    "Varvaglione Spritz uima-altaan reunalla": "Varvaglione Spritz by the pool",
+    "Kaksi Prima Pavé -pulloa ja lasit": "Two bottles of Prima Pavé with glasses",
+    "Rebels-pullo lumessa": "A bottle of Rebels in the snow",
+    "Saicho-pullot metsässä": "Saicho bottles in a forest"
   }
 };
 

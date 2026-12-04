@@ -433,12 +433,12 @@
     pressEl.innerHTML = press.map(([n, s]) => `<li class="${s ? "sans" : ""}">${n}</li>`).join("");
   }
 
-  /* ================= Ticker: one line that drifts slowly; drag, swipe or wheel it by hand =================
+  /* ================= Ticker: one line that drifts slowly (data-dir="right": left to right); drag, swipe or wheel it by hand =================
      The list is cloned (hidden from screen readers) so it loops without a gap. It pauses while the
      pointer is on it and for a moment after a hand scroll; no autoplay with reduced motion. */
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tickers = $$("[data-ticker]").map(box => {
-    const track = $(".ticker-track", box), speed = +box.dataset.speed || 24;
+    const track = $(".ticker-track", box), speed = +box.dataset.speed || 24, dir = box.dataset.dir === "right" ? -1 : 1; // "right": items travel left to right
     let setW = 0, pos = 0, last = 0, hold = 0, hover = false, visible = true, drag = null;
     function build() {
       $$("[data-clone]", track).forEach(n => n.remove());
@@ -449,13 +449,13 @@
       for (let c = 0; c < copies; c++) items.forEach(n => {
         const k = n.cloneNode(true); k.dataset.clone = ""; k.setAttribute("aria-hidden", "true"); k.inert = true; track.appendChild(k);
       });
-      pos = box.scrollLeft = Math.min(box.scrollLeft, setW);
+      pos = box.scrollLeft = dir < 0 && !box.scrollLeft ? setW : Math.min(box.scrollLeft, setW);
     }
     const wrap = () => { if (setW) { if (pos >= setW) pos -= setW; else if (pos < 0) pos += setW; } };
     function frame(ts) {
       const dt = last ? Math.min(64, ts - last) : 0; last = ts;
       if (Math.abs(box.scrollLeft - Math.round(pos)) > 2) { pos = box.scrollLeft; hold = ts + 2500; } // the user scrolled
-      if (!reduceMotion && visible && !hover && !drag && ts > hold && !document.hidden) pos += speed * dt / 1000;
+      if (!reduceMotion && visible && !hover && !drag && ts > hold && !document.hidden) pos += dir * speed * dt / 1000;
       wrap(); box.scrollLeft = pos;
       requestAnimationFrame(frame);
     }
