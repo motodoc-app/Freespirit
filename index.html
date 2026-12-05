@@ -19,32 +19,31 @@
 <!-- HERO: one feeling per slide, a few words, one button. Captions sit where the photo has room. -->
 <section class="hero" id="hero" aria-roledescription="karuselli" aria-label="Free Spirit 0 %">
   <div class="slides" id="slides">
-    <article class="slide cap-left is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:46% 50%">
+    <article class="slide is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:46% 50%">
       <img src="assets/night.webp" alt="Ystävät nostavat maljan illallisella" fetchpriority="high">
       <div class="slide-copy wrap">
         <p class="slide-brand"><span>free spirit</span> <b>0%</b></p>
         <h1 class="display slide-h">Kaikki maku.<br>Nolla prosenttia.</h1>
-        <p class="slide-sub">Viinit, kuohuvat ja drinkit ilman alkoholia.</p>
         <div class="slide-ctas"><a href="juomat.html" class="btn btn-light">Osta nyt</a></div>
       </div>
     </article>
-    <article class="slide cap-left" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:62% 50%;--mpos:74% 50%">
+    <article class="slide" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:62% 50%;--mpos:74% 50%">
       <img src="assets/xmas.webp" alt="Ystävät nostavat maljan jouluisella illallisella" loading="lazy" decoding="async">
       <div class="slide-copy wrap">
+        <p class="slide-k">Jokaiselle pöydän ääressä.</p>
         <h2 class="display slide-h">Kuplia<br>jouluun.</h2>
-        <p class="slide-sub">Jokaiselle pöydän ääressä.</p>
         <div class="slide-ctas"><a href="lahjat.html" class="btn btn-light">Joululahjat</a></div>
       </div>
     </article>
-    <article class="slide slide-panel" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:92% 40%;--mpos:66% 40%">
-      <div class="panel-media"><img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async"></div>
-      <div class="panel-copy">
+    <article class="slide" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:60% 40%;--tpos:72% 40%;--mpos:70% 40%">
+      <img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async">
+      <div class="slide-copy wrap">
+        <p class="slide-k">Ei selityksiä. Vain kippis.</p>
         <h2 class="display slide-h">Kaikki mukaan.</h2>
-        <p class="slide-sub">Ei selityksiä. Vain kippis.</p>
         <div class="slide-ctas"><a href="loyda.html" class="btn btn-light">Löydä juomasi</a></div>
       </div>
     </article>
-    <article class="slide slide-split cap-bottom" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 4">
+    <article class="slide slide-split cap-center" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 4">
       <div class="split">
         <figure class="split-half" style="--pos:50% 30%;--mpos:50% 30%"><img src="assets/friends.webp" alt="Ystävät nauravat juhlissa kuohuvaa lasissa" loading="lazy" decoding="async"><figcaption>Lauantai-ilta</figcaption></figure>
         <figure class="split-half" style="--pos:40% 40%;--mpos:40% 30%"><img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa meren rannalla" loading="lazy" decoding="async"><figcaption>Sunnuntaiaamu</figcaption></figure>
@@ -94,7 +93,7 @@
       <button class="round" data-rail="railBest" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
     </div>
   </div>
-  <div class="rail rail-products" id="railBest"></div>
+  <div class="rail rail-products ticker-rail" id="railBest" data-ticker data-speed="32" data-dir="right" data-live><div class="ticker-track"></div></div>
 </section>
 
 <!-- Your reason: photo + one word, each opens the shop already filtered -->
@@ -119,23 +118,23 @@
     <div class="pairs">
       <article class="pair big">
         <img src="assets/dark-dinner.webp" alt="Ohne Kater Cuvée Rot illallispöydässä" loading="lazy">
-        <div class="pair-copy"><h3>Ohne Kater Cuvée Rot</h3><p>Myydyin punaviinimme.</p><button class="btn btn-light btn-sm" data-add="6975">Osta – 17 €</button></div>
+        <div class="pair-copy"><p class="pair-k">Ohne Kater Cuvée Rot</p><h3>Myydyin punaviinimme.</h3><button class="btn btn-light btn-sm" data-add="6975">Osta – 17 €</button></div>
       </article>
       <article class="pair ">
         <img src="assets/spritz-pool.webp" alt="Varvaglione Spritz uima-altaan reunalla" loading="lazy">
-        <div class="pair-copy"><h3>Spritz. Valmiina.</h3><p>Avaa. Kaada. Nauti.</p><button class="btn btn-light btn-sm" data-add="6105">Osta – 15 €</button></div>
+        <div class="pair-copy"><p class="pair-k">Spritz. Valmiina.</p><h3>Avaa. Kaada. Nauti.</h3><button class="btn btn-light btn-sm" data-add="6105">Osta – 15 €</button></div>
       </article>
       <article class="pair ">
         <img src="assets/dark-primapave.webp" alt="Kaksi Prima Pavé -pulloa ja lasit" loading="lazy">
-        <div class="pair-copy"><h3>Prima Pavé Grand Cuvée</h3><p>Sommelierien suosikki.</p><button class="btn btn-light btn-sm" data-add="6085">Osta – 26 €</button></div>
+        <div class="pair-copy"><p class="pair-k">Prima Pavé Grand Cuvée</p><h3>Sommelierien suosikki.</h3><button class="btn btn-light btn-sm" data-add="6085">Osta – 26 €</button></div>
       </article>
       <article class="pair ">
         <img src="assets/rebels-snow.webp" alt="Rebels-pullo lumessa" loading="lazy">
-        <div class="pair-copy"><h3>Rebels 0.0% Malt Blend</h3><p>Tammi, vanilja, lämpö.</p><button class="btn btn-light btn-sm" data-add="6090">Osta – 35 €</button></div>
+        <div class="pair-copy"><p class="pair-k">Rebels 0.0% Malt Blend</p><h3>Tammi, vanilja, lämpö.</h3><button class="btn btn-light btn-sm" data-add="6090">Osta – 35 €</button></div>
       </article>
       <article class="pair ">
         <img src="assets/saicho-forest.webp" alt="Saicho-pullot metsässä" loading="lazy">
-        <div class="pair-copy"><h3>Saicho Hojicha</h3><p>Kuohuva tee ruoalle.</p><button class="btn btn-light btn-sm" data-add="6093">Osta – 23 €</button></div>
+        <div class="pair-copy"><p class="pair-k">Saicho Hojicha</p><h3>Kuohuva tee ruoalle.</h3><button class="btn btn-light btn-sm" data-add="6093">Osta – 23 €</button></div>
       </article>
     </div>
   </div>
@@ -220,7 +219,7 @@
 </section>
 
 <!-- 0% Club -->
-<section class="sec-tight club" aria-labelledby="h-club">
+<section class="sec-tight club" id="club" aria-labelledby="h-club">
   <div class="wrap club-in">
     <div>
       <h2 class="display d-m" id="h-club">Liity 0% Clubiin.</h2>

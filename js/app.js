@@ -117,15 +117,16 @@
   const best = [...shoppable].sort((a, b) => a.rank - b.rank).slice(0, 10);
   const mom = m => lang === "en" ? FS.EN_MOMENTS[m.key] : m;
   const railBest = $("#railBest");
-  function renderRails() { if (railBest) { railBest.innerHTML = best.map(card).join(""); railState(); } }
+  function renderRails() { if (railBest) { ($(".ticker-track", railBest) || railBest).innerHTML = best.map(card).join(""); railState(); } }
   $$("[data-rail]").forEach(btn => btn.addEventListener("click", () => {
     const r = document.getElementById(btn.dataset.rail);
+    if (r._ticker) r._ticker.hold(3500); // a moving rail waits while the arrow scroll runs
     r.scrollBy({ left: +btn.dataset.dir * r.clientWidth * 0.8, behavior: "smooth" });
   }));
   function railState() {
     $$(".rail").forEach(r => {
       const prev = $(`[data-rail="${r.id}"][data-dir="-1"]`), next = $(`[data-rail="${r.id}"][data-dir="1"]`);
-      if (!prev) return;
+      if (!prev || r.hasAttribute("data-ticker")) return; // a looping rail has no ends
       prev.disabled = r.scrollLeft < 8;
       next.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8;
     });
@@ -440,6 +441,7 @@
   const tickers = $$("[data-ticker]").map(box => {
     const track = $(".ticker-track", box), speed = +box.dataset.speed || 24, dir = box.dataset.dir === "right" ? -1 : 1; // "right": items travel left to right
     let setW = 0, pos = 0, last = 0, hold = 0, hover = false, visible = true, drag = null;
+    const live = box.hasAttribute("data-live");
     function build() {
       $$("[data-clone]", track).forEach(n => n.remove());
       const items = [...track.children];
@@ -447,7 +449,10 @@
       if (!setW) return;
       const copies = Math.max(1, Math.ceil(box.clientWidth / setW)) + 1;
       for (let c = 0; c < copies; c++) items.forEach(n => {
-        const k = n.cloneNode(true); k.dataset.clone = ""; k.setAttribute("aria-hidden", "true"); k.inert = true; track.appendChild(k);
+        const k = n.cloneNode(true); k.dataset.clone = ""; k.setAttribute("aria-hidden", "true");
+        // data-live (product rail): copies stay clickable, but are skipped by keyboard and screen readers
+        if (live) k.querySelectorAll("a, button").forEach(x => { x.tabIndex = -1; }); else k.inert = true;
+        track.appendChild(k);
       });
       pos = box.scrollLeft = dir < 0 && !box.scrollLeft ? setW : Math.min(box.scrollLeft, setW);
     }
@@ -455,8 +460,9 @@
     function frame(ts) {
       const dt = last ? Math.min(64, ts - last) : 0; last = ts;
       if (Math.abs(box.scrollLeft - Math.round(pos)) > 2) { pos = box.scrollLeft; hold = ts + 2500; } // the user scrolled
-      if (!reduceMotion && visible && !hover && !drag && ts > hold && !document.hidden) pos += dir * speed * dt / 1000;
-      wrap(); box.scrollLeft = pos;
+      const run = !reduceMotion && visible && !hover && !drag && ts > hold && !document.hidden;
+      if (run) pos += dir * speed * dt / 1000;
+      if (run || pos >= setW || pos < 0) { wrap(); box.scrollLeft = pos; } // leave the box alone while the user scrolls it
       requestAnimationFrame(frame);
     }
     box.addEventListener("mouseenter", () => { hover = true; });
@@ -477,6 +483,7 @@
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(box);
     addEventListener("resize", build);
     build(); requestAnimationFrame(frame);
+    box._ticker = { hold: ms => { hold = performance.now() + ms; } };
     return { build };
   });
 

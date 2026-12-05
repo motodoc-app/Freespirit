@@ -9,7 +9,7 @@ Finnish is in the HTML, which is good for SEO and works without JS. English live
 - `FS.EN_P` holds the product copy.
 - `FS.UI` holds the cart, quiz and toast strings.
 
-The FI/EN switch sits in the header and the mobile menu. The choice is remembered. On a first visit,
+The FI/EN switch sits in the grey utility bar at the very top (in the menu bar and the menu on phones). The choice is remembered. On a first visit,
 the language comes from the browser (Finnish if it is set to Finnish, otherwise English).
 To add a string, write it in Finnish in the HTML and add the same text as a key in `FS.EN.text`.
 
@@ -57,20 +57,27 @@ so nothing on the landing page competes with anything else.
 | `toimitus.html` | Delivery times and prices, payment methods, returns | Footer, contact page |
 
 The header, footer, cart drawer, mobile menu and toast live in `js/layout.js`, so every page shares them.
+The top of every page follows Nike's three rows:
+- a thin grey utility bar: FI | EN on the left; Löydä myymälä | Apua | Liity jäseneksi | Kirjaudu on the right (hidden on phones)
+- the white menu bar: logo left, menu centred, search and bag right; it hides on scroll down and comes back on scroll up
+- a grey message strip under it with one short line and an underlined link ("Ilmainen toimitus yli 50 €. Lue lisää")
 The bag and the language choice carry over between pages (localStorage).
 
 ## Landing page flow
-1. **Hero slideshow.** Four slides, one feeling each. The caption sits where the photo has room:
-   - "free spirit 0%" + "Kaikki maku. Nolla prosenttia." (left, middle)
-   - "Kuplia jouluun." (left, middle)
-   - "Kaikki mukaan." on its own panel beside the photo, so no face is covered
+1. **Hero slideshow.** Four slides, one feeling each, done the Nike way: the photo fills the slide, and a small line,
+   the headline and a white pill button sit on the photo at the bottom left, with only a soft shade at the very bottom
+   (no panels or boxes). Photo crops are set per screen size (`--pos`, `--tpos`, `--mpos`) so faces stay in the top part.
+   - "free spirit 0%" + "Kaikki maku. Nolla prosenttia."
+   - "Jokaiselle pöydän ääressä." + "Kuplia jouluun."
+   - "Ei selityksiä. Vain kippis." + "Kaikki mukaan."
    - "Hyvä ilta. Parempi aamu." as a before / after split: Saturday night next to Sunday morning
-   Dots and left / right arrows bottom right, a small pause button, swipe and arrow keys, a new slide every 6 s,
+   Dots and left / right arrows bottom right on the same row as the button (dots and pause only on phones), a small pause button, swipe and arrow keys, a new slide every 6 s,
    and no autoplay with `prefers-reduced-motion`.
 2. **Social proof line.** One row that drifts slowly left to right; it can be dragged, swiped or wheeled by hand.
-3. Bestsellers rail.
+3. **Bestsellers.** The product row drifts slowly left to right like the other strips; it pauses on hover,
+   and the arrows, drag and swipe still move it by hand. Every card stays clickable.
 4. **"Miksi alkoholiton?"** Six photos, one word each; each opens the shop already filtered.
-5. **"Valmiina pöytään."** Five photos of the bottles in their setting (dinner, pool, snow, forest), caption bottom left so the bottle stays visible, and a one-tap "Osta" button with the price on each.
+5. **"Valmiina pöytään."** Five photos of the bottles in their setting (dinner, pool, snow, forest). Nike tile type on the photo, bottom left: product name small, one line as the title, and a one-tap "Osta" button with the price.
 6. **Awards.** A logo-style marquee (New York Times, Michelin Guide, World Drinks Awards, Formula 1, NYISC, Michelin restaurants) that moves slowly left to right, with the winning drink under each logo. Pauses on hover; can be dragged or swiped. Sources below.
 7. French Bloom spotlight.
 8. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").

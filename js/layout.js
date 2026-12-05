@@ -30,10 +30,15 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.75 8.25h16.5v3.5H3.75zM5.25 11.75h13.5v8.5H5.25zM12 8.25v12M12 8.25S10.5 3.75 8 4.5s-.5 3.75 4 3.75Zm0 0s1.5-4.5 4-3.75.5 3.75-4 3.75Z"/></symbol>
 </svg>
-<div class="announce" role="region" aria-label="Tiedotteet">
-  <div class="announce-track">
-    <p class="announce-item is-on">Ilmainen toimitus yli 50 €</p>
-    <p class="announce-item">Lahjakortti sähköpostiin 12 tunnissa</p>
+<div class="util">
+  <div class="wrap util-in">
+    <div class="lang" id="langSwitch" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">FI</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+    <ul class="util-links">
+      <li><a href="yhteystiedot.html#myymala">Löydä myymälä</a></li>
+      <li><a href="yhteystiedot.html">Apua</a></li>
+      <li><a href="index.html#club">Liity jäseneksi</a></li>
+      <li><a href="https://freespiritdrink.com/">Kirjaudu</a></li>
+    </ul>
   </div>
 </div>
 <header class="header" id="top">
@@ -50,7 +55,7 @@
       </ul>
     </nav>
     <div class="header-tools">
-      <div class="lang" id="langSwitch" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">FI</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+      <div class="lang lang-h" role="group" aria-label="Kieli / Language"><button data-lang="fi" aria-pressed="true" lang="fi">FI</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></div>
       <label class="search">
         <svg width="24" height="24"><use href="#i-search"/></svg>
         <span class="sr-only">Hae</span>
@@ -84,7 +89,13 @@
       <a class="mega-card" href="loyda.html"><img src="assets/c/negroni.webp" alt="" loading="lazy"><span>Löydä juomasi →</span></a>
     </div>
   </div>
-</header>`;
+</header>
+<div class="announce" role="region" aria-label="Tiedotteet">
+  <div class="announce-track">
+    <p class="announce-item is-on">Ilmainen toimitus yli 50 €. <a href="toimitus.html">Lue lisää</a></p>
+    <p class="announce-item">Lahjakortti sähköpostiin 12 tunnissa. <a href="lahjat.html#lahjakortit">Osta lahjakortti</a></p>
+  </div>
+</div>`;
 
   const bottom = `<footer class="footer">
   <div class="wrap">
