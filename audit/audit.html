@@ -2,73 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Free Spirit – Website comparison</title>
+<title>Free Spirit – Sell the feeling. Simplify the purchase.</title>
 <style>
   @page { size: A4; margin: 0; }
   :root { --green: #1c2b26; --cream: #f4f1ea; --gold: #8a6a3a; --ink: #1c2b26; --muted: #6b716d; --line: #ddd8cc; --red: #a14b3b; --teal: #11706f; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body { font: 10pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; }
-  .band { background: var(--green); color: #fff; padding: 11mm 16mm 9mm; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .band { background: var(--green); color: #fff; padding: 13mm 18mm 11mm; }
+  .band.slim { padding: 9mm 18mm 8mm; }
   .kick { margin: 0; font-size: 8.5pt; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #d9c3a0; }
-  h1 { margin: 3mm 0 0; font-size: 26pt; line-height: 1.05; letter-spacing: -.02em; }
-  .tag { margin: 2.5mm 0 0; font-size: 13pt; font-weight: 300; color: #e7ebe8; }
-  .body { padding: 7mm 16mm 0; }
-  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-  .grp h2 { margin: 0 0 2.5mm; font-size: 9pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .grp.today h2 { color: var(--red); } .grp.new h2 { color: var(--teal); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  h1 { margin: 4mm 0 0; font-size: 30pt; line-height: 1.08; letter-spacing: -.02em; }
+  .sub { margin: 3mm 0 0; font-size: 12pt; color: #dfe5e1; }
+  .band h2 { margin: 2mm 0 0; font-size: 20pt; letter-spacing: -.01em; }
+  .body { padding: 8mm 18mm 0; }
+  .lbl { margin: 0 0 2mm; font-size: 8.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .lbl.t { color: var(--red); } .lbl.n { color: var(--teal); }
   figure { margin: 0; }
-  figure img { display: block; width: 100%; border-radius: 3mm; border: 1.5px solid #c9c4b8; }
-  figcaption { margin-top: 1.5mm; font-size: 8pt; line-height: 1.35; color: var(--muted); }
-  .note { margin: 4.5mm 0 0; font-size: 9.5pt; color: var(--ink); }
-  table { width: 100%; border-collapse: collapse; margin-top: 5mm; font-size: 9.3pt; line-height: 1.38; }
-  th { text-align: left; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; padding: 0 3mm 1.8mm 0; }
-  th.t { color: var(--red); } th.n { color: var(--teal); }
-  td { vertical-align: top; padding: 2.3mm 3mm 2.3mm 0; border-top: 1px solid var(--line); }
-  td.k { width: 33mm; font-weight: 700; }
-  td.t { width: 62mm; color: #4c524f; }
-  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+  figure img { display: block; width: 100%; border-radius: 2mm; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 6px 18px rgba(0,0,0,.09); }
+  figcaption { margin-top: 1.8mm; font-size: 9pt; color: #4c524f; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 7mm; }
+  .stat { background: #fff; border-radius: 3mm; padding: 4mm; }
+  .stat b { display: block; font-size: 8pt; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .stat span { display: block; margin-top: 1.5mm; font-size: 18pt; font-weight: 700; letter-spacing: -.02em; }
+  .stat .a { color: var(--red); } .stat .z { color: var(--teal); }
+  ol.items { list-style: none; margin: 6mm 0 0; padding: 0; }
+  ol.items li { display: grid; grid-template-columns: 10mm 1fr; padding: 3mm 0; border-top: 1px solid var(--line); }
+  ol.items .n { font-weight: 700; color: var(--gold); }
+  ol.items h4 { margin: 0; font-size: 11.5pt; }
+  ol.items p { margin: .8mm 0 0; font-size: 9.6pt; color: #4c524f; }
+  .shots { display: grid; grid-template-columns: 1fr 36mm; gap: 4mm; align-items: start; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .pair img { border: 1.5px solid #c9c4b8; box-shadow: none; border-radius: 3mm; }
+  .pair figcaption { font-size: 8.2pt; color: var(--muted); }
+  .note { margin: 5mm 0 0; font-size: 11pt; font-weight: 600; }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .feat h4 { margin: 2.2mm 0 0; font-size: 10.5pt; }
+  .feat p { margin: .6mm 0 0; font-size: 9pt; color: #4c524f; }
+  .cta { background: var(--green); color: #fff; border-radius: 3mm; padding: 7mm 8mm; }
+  .cta h3 { margin: 0; font-size: 17pt; letter-spacing: -.01em; }
+  .cta p { margin: 2mm 0 0; font-size: 10.5pt; color: #dfe5e1; }
+  .cta a { display: inline-block; margin-top: 5mm; font-size: 9pt; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #d9c3a0; text-decoration: none; border-bottom: 1px solid #d9c3a0; padding-bottom: .6mm; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.2mm; }
 </style>
 </head>
 <body>
+
+<!-- 1 -->
 <section class="page">
   <div class="band">
-    <p class="kick">Website comparison · December 2026</p>
-    <h1>Free Spirit</h1>
-    <p class="tag">Sell with emotion. Justify with logic. Make buying effortless.</p>
+    <p class="kick">Free Spirit / Website redesign</p>
+    <h1>Sell the feeling.<br>Simplify the purchase.</h1>
+    <p class="sub">A fresh way to turn the ad traffic you already pay for into customers.</p>
   </div>
   <div class="body">
-    <div class="phones">
-      <div class="grp today">
-        <h2>Your site on a phone today</h2>
-        <div class="pair">
-          <figure><img src="img/today-1.jpg" alt=""><figcaption>First screen: a block of facts in capital letters.</figcaption></figure>
-          <figure><img src="img/today-2.jpg" alt=""><figcaption>One swipe down: categories. No product or price anywhere on the home page.</figcaption></figure>
-        </div>
-      </div>
-      <div class="grp new">
-        <h2>The redesign on a phone</h2>
-        <div class="pair">
-          <figure><img src="img/new-1.jpg" alt=""><figcaption>First screen: a feeling, a few words, one button.</figcaption></figure>
-          <figure><img src="img/new-2.jpg" alt=""><figcaption>Bestsellers with price. Add to bag in one tap; the bag is always one tap away.</figcaption></figure>
-        </div>
-      </div>
+    <div class="duo">
+      <figure><p class="lbl t">Current website</p><img src="img/live-desktop.jpg" alt=""><figcaption>Range, delivery and store details compete for attention.</figcaption></figure>
+      <figure><p class="lbl n">Our redesign</p><img src="img/concept-desktop.jpg" alt=""><figcaption>A feeling, a few words and one clear button.</figcaption></figure>
     </div>
-    <p class="note">Instagram and Facebook ads are clicked on phones. These screens are what those visitors see first.</p>
-
-    <table>
-      <tr><th></th><th class="t">Today</th><th class="n">Redesign</th></tr>
-      <tr><td class="k">First impression</td><td class="t">Facts: selection, store, delivery terms. Sells with logic.</td><td>Real moments: dinner, Christmas, friends. Sells with emotion; the facts follow.</td></tr>
-      <tr><td class="k">Getting to a bottle</td><td class="t">No products or prices on the home page. Buying starts in the menu.</td><td>Bestsellers, team picks and gift ideas with prices, each one tap to the bag.</td></tr>
-      <tr><td class="k">Choosing</td><td class="t">About 64 menu links, several repeated.</td><td>Seven menu items. “Find your drink” and team picks do the choosing.</td></tr>
-      <tr><td class="k">Doubt before buying</td><td class="t">50,000+ customers and the store are easy to miss. Nothing lets a first-timer try.</td><td>9.8/10 on Wolt and 50,000+ customers at the top. A 29 € tasting set and a free tasting in store take away the risk.</td></tr>
-      <tr><td class="k">Your ads</td><td class="t">An ad that links to the home page lands on a page serving shoppers, companies and tastings at once.</td><td>Christmas gifts, tastings and B2B each have their own page, so each ad lands where its message continues.</td></tr>
-      <tr><td class="k">Visitors not ready yet</td><td class="t">A newsletter box with no reason to join.</td><td>10 % off plus a free tasting invite, then a reminder before the code expires.</td></tr>
-    </table>
+    <div class="stats">
+      <div class="stat"><b>Prices on the home page</b><span><span class="a">0</span> → <span class="z">35</span></span></div>
+      <div class="stat"><b>Add-to-bag buttons</b><span><span class="a">0</span> → <span class="z">21</span></span></div>
+      <div class="stat"><b>Menu</b><span><span class="a">64 links</span> → <span class="z">7 items</span></span></div>
+    </div>
+    <ol class="items">
+      <li><span class="n">01</span><div><h4>Emotion before information</h4><p>Show the celebrations and moments behind the drinks. Let the details support the decision.</p></div></li>
+      <li><span class="n">02</span><div><h4>Less thinking. Easier shopping.</h4><p>Fewer competing messages, no repeated menu items. Products, prices and buttons on the home page.</p></div></li>
+      <li><span class="n">03</span><div><h4>Trust before doubt</h4><p>50,000+ customers, the 9.8/10 Wolt rating and the Helsinki store, shown where people decide.</p></div></li>
+    </ol>
   </div>
-  <div class="foot">Screens of freespiritdrink.com captured 5 December 2026 at iPhone 13 size. The redesign uses only Free Spirit’s own products, prices and offers.</div>
+  <div class="foot"><span>Prepared by Abraham · 5 December 2026</span><span>1 / 4</span></div>
 </section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="band slim"><p class="kick">Part 1</p><h2>Your website today</h2></div>
+  <div class="body">
+    <div class="shots">
+      <figure><img src="img/live-desktop.jpg" alt=""><figcaption>Desktop, first screen</figcaption></figure>
+      <figure><img src="img/live-mobile.jpg" alt=""><figcaption>Phone, first screen</figcaption></figure>
+    </div>
+    <ol class="items">
+      <li><span class="n">01</span><div><h4>It sells with logic</h4><p>The first screen is a block of facts in capital letters. One button: “Webshop”.</p></div></li>
+      <li><span class="n">02</span><div><h4>No products or prices on the home page</h4><p>Categories only. Every purchase starts with extra clicks.</p></div></li>
+      <li><span class="n">03</span><div><h4>Too many choices</h4><p>About 64 menu links. Offers, drink packs and tastings each appear three times.</p></div></li>
+      <li><span class="n">04</span><div><h4>Shoppers, companies and tastings share one page</h4><p>An ad that links to the home page lands on a page trying to serve everyone.</p></div></li>
+      <li><span class="n">05</span><div><h4>Strong proof, hidden</h4><p>50,000+ customers and the store sit in small print. No ratings near products.</p></div></li>
+      <li><span class="n">06</span><div><h4>No reason to leave an email</h4><p>“Subscribe to the newsletter”, with no offer and no follow-up.</p></div></li>
+    </ol>
+  </div>
+  <div class="foot"><span>freespiritdrink.com, captured 5 December 2026</span><span>2 / 4</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="band slim"><p class="kick">Part 2</p><h2>Where your ads are clicked: the phone</h2></div>
+  <div class="body">
+    <div class="phones">
+      <div><p class="lbl t">Today</p><div class="pair">
+        <figure><img src="img/today-1.jpg" alt=""><figcaption>First screen: text over the photo.</figcaption></figure>
+        <figure><img src="img/today-2.jpg" alt=""><figcaption>One swipe: categories, no prices.</figcaption></figure></div></div>
+      <div><p class="lbl n">Redesign</p><div class="pair">
+        <figure><img src="img/new-1.jpg" alt=""><figcaption>First screen: a feeling, one button.</figcaption></figure>
+        <figure><img src="img/new-2.jpg" alt=""><figcaption>Bestsellers with price, one tap to the bag.</figcaption></figure></div></div>
+    </div>
+    <p class="note">Instagram and Facebook ads are clicked on phones. The first two screens decide whether that click becomes a sale.</p>
+    <ol class="items">
+      <li><span class="n">01</span><div><h4>A buy button always in reach</h4><p>“Find your drink” and the bag stay fixed at the bottom of the screen.</p></div></li>
+      <li><span class="n">02</span><div><h4>One page per ad message</h4><p>Christmas gifts, tastings and B2B each have their own page, so the ad and the page say the same thing.</p></div></li>
+    </ol>
+  </div>
+  <div class="foot"><span>Both captured at iPhone 13 size, 5 December 2026</span><span>3 / 4</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="band slim"><p class="kick">Part 3</p><h2>What turns visitors into buyers</h2></div>
+  <div class="body">
+    <div class="feat">
+      <figure><img src="img/concept-picks.jpg" alt=""><h4>Team picks</h4><p>Three bottles for three moments. Advice makes choosing easy.</p></figure>
+      <figure><img src="img/concept-tasting-set.jpg" alt=""><h4>Tasting set, 29 €</h4><p>Three small bottles in one tap. Trying is no longer a risk.</p></figure>
+      <figure><img src="img/concept-cart.jpg" alt=""><h4>Free-delivery bar</h4><p>“21 € to free delivery” plus one fitting bottle.</p></figure>
+      <figure><img src="img/concept-gifts.jpg" alt=""><h4>Christmas countdown</h4><p>Days to Christmas and simple gift card choices.</p></figure>
+      <figure><img src="img/concept-popup.jpg" alt=""><h4>Welcome offer</h4><p>10 % plus a free tasting invite. A small bar on phones.</p></figure>
+      <figure><img src="img/concept-emails.jpg" alt=""><h4>Four follow-up emails</h4><p>A reminder before the code expires brings visitors back.</p></figure>
+    </div>
+    <figure style="margin-top:5mm"><img src="img/concept-bestsellers-row.jpg" alt="" style="width:68%"><h4 style="margin:2.2mm 0 0;font-size:10.5pt">Bestsellers you can buy from the home page</h4></figure>
+    <div class="cta" style="margin-top:6mm">
+      <h3>Let’s see what works for Free Spirit.</h3>
+      <p>A 15-minute walkthrough with your team. If the direction fits, we test it against the current home page on purchase conversion and revenue per visit.</p>
+      <a href="https://claude.ai/artifact/TJBoqVMomWX5GPbXVg8nys">Open the redesign concept →</a>
+    </div>
+  </div>
+  <div class="foot"><span>Built only from Free Spirit’s own products, prices and offers. Offers subject to your approval.</span><span>4 / 4</span></div>
+</section>
+
 </body>
 </html>

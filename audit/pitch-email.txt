@@ -1,6 +1,6 @@
 To: Jenny
 Subject: Your website, redesigned
-Attach: Free_Spirit_Website_Comparison.pdf
+Attach: Free_Spirit_Redesign.pdf
 
 Hi Jenny,
 
@@ -11,7 +11,7 @@ Your current website sells through logic. Our redesign sells through emotion whi
 Explore the redesign here:
 https://claude.ai/artifact/TJBoqVMomWX5GPbXVg8nys
 
-I've attached a one-page comparison explaining our approach.
+I've attached a short comparison explaining our approach.
 
 We would love to walk you and your internal team through the concept in a quick 15-minute meeting.
 
