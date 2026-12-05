@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#152c2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/night.webp">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/night.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="assets/m/night.webp" media="(max-width:760px)">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
@@ -19,24 +20,24 @@
 <!-- HERO: one feeling per slide, a few words, one button. Captions sit where the photo has room. -->
 <section class="hero" id="hero" aria-roledescription="karuselli" aria-label="Free Spirit 0 %">
   <div class="slides" id="slides">
-    <article class="slide is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:46% 50%">
-      <img src="assets/night.webp" alt="Ystävät nostavat maljan illallisella" fetchpriority="high">
+    <article class="slide is-on" data-i="0" role="group" aria-roledescription="dia" aria-label="1 / 4" style="--pos:50% 45%;--mpos:50% 50%">
+      <picture><source media="(max-width:760px)" srcset="assets/m/night.webp"><img src="assets/night.webp" alt="Ystävät nostavat maljan illallisella" fetchpriority="high"></picture>
       <div class="slide-copy wrap">
         <p class="slide-brand"><span>free spirit</span> <b>0%</b></p>
         <h1 class="display slide-h">Kaikki maku.<br>Nolla prosenttia.</h1>
         <div class="slide-ctas"><a href="juomat.html" class="btn btn-light">Osta nyt</a></div>
       </div>
     </article>
-    <article class="slide" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:62% 50%;--mpos:74% 50%">
-      <img src="assets/xmas.webp" alt="Ystävät nostavat maljan jouluisella illallisella" loading="lazy" decoding="async">
+    <article class="slide" data-i="1" role="group" aria-roledescription="dia" aria-label="2 / 4" style="--pos:62% 50%;--mpos:50% 50%">
+      <picture><source media="(max-width:760px)" srcset="assets/m/xmas.webp"><img src="assets/xmas.webp" alt="Ystävät nostavat maljan jouluisella illallisella" loading="lazy" decoding="async"></picture>
       <div class="slide-copy wrap">
         <p class="slide-k">Jokaiselle pöydän ääressä.</p>
         <h2 class="display slide-h">Kuplia<br>jouluun.</h2>
         <div class="slide-ctas"><a href="lahjat.html" class="btn btn-light">Joululahjat</a></div>
       </div>
     </article>
-    <article class="slide" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:60% 40%;--tpos:72% 40%;--mpos:70% 40%">
-      <img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async">
+    <article class="slide" data-i="2" role="group" aria-roledescription="dia" aria-label="3 / 4" style="--pos:60% 40%;--tpos:72% 40%;--mpos:50% 50%">
+      <picture><source media="(max-width:760px)" srcset="assets/m/together.webp"><img src="assets/together.webp" alt="Odottava nainen nostaa maljan ystävien kanssa" loading="lazy" decoding="async"></picture>
       <div class="slide-copy wrap">
         <p class="slide-k">Ei selityksiä. Vain kippis.</p>
         <h2 class="display slide-h">Kaikki mukaan.</h2>
@@ -45,8 +46,8 @@
     </article>
     <article class="slide slide-split cap-center" data-i="3" role="group" aria-roledescription="dia" aria-label="4 / 4">
       <div class="split">
-        <figure class="split-half" style="--pos:50% 30%;--mpos:50% 30%"><img src="assets/friends.webp" alt="Ystävät nauravat juhlissa kuohuvaa lasissa" loading="lazy" decoding="async"><figcaption>Lauantai-ilta</figcaption></figure>
-        <figure class="split-half" style="--pos:40% 40%;--mpos:40% 30%"><img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa meren rannalla" loading="lazy" decoding="async"><figcaption>Sunnuntaiaamu</figcaption></figure>
+        <figure class="split-half" style="--pos:50% 30%;--mpos:88% 50%"><picture><source media="(max-width:760px)" srcset="assets/m/friends.webp"><img src="assets/friends.webp" alt="Ystävät nauravat juhlissa kuohuvaa lasissa" loading="lazy" decoding="async"></picture><figcaption>Lauantai-ilta</figcaption></figure>
+        <figure class="split-half" style="--pos:40% 40%;--mpos:52% 50%"><picture><source media="(max-width:760px)" srcset="assets/m/morning.webp"><img src="assets/morning.webp" alt="Nainen juoksee auringonnousussa meren rannalla" loading="lazy" decoding="async"></picture><figcaption>Sunnuntaiaamu</figcaption></figure>
       </div>
       <div class="slide-copy wrap">
         <h2 class="display slide-h">Hyvä ilta.<br>Parempi aamu.</h2>
@@ -154,24 +155,6 @@
         <div class="pair-copy"><p class="pair-k">Saicho Hojicha</p><h3>Kuohuva tee ruoalle.</h3><button class="btn btn-light btn-sm" data-add="6093">Osta – 23 €</button></div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- Awards: logo strip moving left to right; drag or swipe it too -->
-<section class="awards" aria-labelledby="h-awards">
-  <div class="wrap awards-head">
-    <h2 class="display d-l" id="h-awards">Palkitut juomat.</h2>
-    <p class="lede">Maistettu. Palkittu. Valittu.</p>
-  </div>
-  <div class="ticker logo-ticker" data-ticker data-speed="36" data-dir="right">
-    <ul class="ticker-track">
-      <li><a class="logo-item" href="juomat.html?f=kuohuviinit"><span class="wm wm-nyt">The New York Times</span><span class="logo-cap">Paras alkoholiton kuohuviini ja roséekuohuviini · Noughty</span></a></li>
-      <li><a class="logo-item" href="juomat.html?q=French%20Bloom"><span class="wm wm-michelin">MICHELIN<small>GUIDE</small></span><span class="logo-cap">Virallinen alkoholiton juomakumppani · French Bloom</span></a></li>
-      <li><a class="logo-item" href="juomat.html?f=spiritit"><span class="wm wm-wda"><i class="medal gold"></i>WORLD DRINKS<br>AWARDS</span><span class="logo-cap">Kultaa · Botaniets Original</span></a></li>
-      <li><a class="logo-item" href="juomat.html?q=French%20Bloom"><span class="wm wm-f1">FORMULA 1</span><span class="logo-cap">Virallinen alkoholiton juomakumppani · French Bloom</span></a></li>
-      <li><a class="logo-item" href="juomat.html?f=spiritit"><span class="wm wm-nyisc"><i class="medal silver"></i>NEW YORK INTERNATIONAL<br>SPIRITS COMPETITION</span><span class="logo-cap">Hopeaa · Botaniets Original</span></a></li>
-      <li><a class="logo-item" href="juomat.html?q=Prima%20Pav%C3%A9"><span class="wm wm-michelin">MICHELIN<small>RAVINTOLAT</small></span><span class="logo-cap">Ravintoloiden suosikki · Prima Pavé</span></a></li>
-    </ul>
   </div>
 </section>
 

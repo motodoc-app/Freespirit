@@ -91,23 +91,23 @@
     if (p.reg) b.push(`<span class="badge badge-sale">−${Math.round((1 - p.price / p.reg) * 100)}${lang === "en" ? "" : " "}%</span>`);
     return b.join("");
   }
-  // [CRO: price reframing] A 750 ml bottle pours ~6 glasses (125 ml): "17 €" becomes "≈ 2,83 € / lasi".
-  const perGlass = p => (p.cat === "viinit" || p.cat === "kuohuviinit") ? `<span class="pg">${t("perGlass", eur(p.price / 6))}</span>` : "";
   function card(p) {
     const flagTxt = L(p, "flag");
     const flag = p.reg ? `<p class="pcard-flag">${t("sale")}</p>` : flagTxt ? `<p class="pcard-flag neutral">${flagTxt}</p>`
       : p.rank <= 3 ? `<p class="pcard-flag neutral">${t("bestseller")}</p>` : "";
     return `<article class="pcard">
+      <div class="pcard-top">
       <a class="pcard-media" href="${FS.url(p)}" aria-label="${fullName(p)}">
         <div class="pcard-badges">${badgeHTML(p)}</div>
         <img src="${FS.img(p)}" alt="${fullName(p)}" loading="lazy" width="800" height="800">
       </a>
       <button class="quick-add" data-add="${p.id}" aria-label="${t("addTo", fullName(p))}"><svg><use href="#i-plus"/></svg><span class="ql">${t("add")}</span></button>
+      </div>
       <div class="pcard-body">
         ${flag}
         <h3 class="pcard-name">${fullName(p)}</h3>
         <p class="pcard-type">${L(p, "type")}</p>
-        <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}${perGlass(p)}</div>
+        <div class="price">${eur(p.price)}${p.reg ? ` <s>${eur(p.reg)}</s>` : ""}</div>
       </div>
     </article>`;
   }

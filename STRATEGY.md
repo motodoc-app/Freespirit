@@ -46,7 +46,7 @@ so nothing on the landing page competes with anything else.
 | Page | Job | Reached from |
 |---|---|---|
 | `index.html` | Feeling first, then one clear next step | – |
-| `juomat.html` | Shop: filter chips, search, bundles (`?f=` and `?q=` in the URL) | "Osta nyt", "Katso kaikki", the reason tiles, the awards, header search |
+| `juomat.html` | Shop: filter chips, search, bundles (`?f=` and `?q=` in the URL) | "Osta nyt", "Katso kaikki", the reason tiles, header search |
 | `loyda.html` | Drink finder: 3 questions, photo answers, 3 picks, add all | "Löydä juomasi" (hero, door card, mobile bar, empty bag) |
 | `lahjat.html` | Christmas gifts: countdown, gift cards, ready-wrapped sets, corporate gifts | Hero slide 2, door card with "N päivää jouluun" |
 | `cocktailit.html` | Free recipes, ingredients to the bag in one click | Door card "Sekoita itse." |
@@ -84,25 +84,20 @@ The bag and the language choice carry over between pages (localStorage).
    and the arrows, drag and swipe still move it by hand. Every card stays clickable.
 4. **"Miksi alkoholiton?"** Six photos, one word each; each opens the shop already filtered.
 5. **"Valmiina pöytään."** Five photos of the bottles in their setting (dinner, pool, snow, forest). Nike tile type on the photo, bottom left: product name small, one line as the title, and a one-tap "Osta" button with the price.
-6. **Awards.** A logo-style marquee (New York Times, Michelin Guide, World Drinks Awards, Formula 1, NYISC, Michelin restaurants) that moves slowly left to right, with the winning drink under each logo. Pauses on hover; can be dragged or swiped. Sources below.
-7. French Bloom spotlight.
-8. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").
-9. Brand promise → 0% Club.
+6. French Bloom spotlight.
+7. **Three doors:** Löydä juomasi ("3 kysymystä. 30 sekuntia."), Joululahjat (days to Christmas), Sekoita itse ("Ilmaiset reseptit.").
+8. Brand promise → 0% Club.
 
-### Award sources (from the product descriptions in the Free Spirit store)
-- Noughty Sparkling Chardonnay: The New York Times' best alcohol-free sparkling wine, 2023–2026.
-- Noughty Sparkling Rosé: The New York Times' best alcohol-free sparkling rosé.
-- Botaniets Original: gold at the World Drinks Awards, silver at the New York International Spirits Competition.
-- French Bloom: official alcohol-free drinks partner of the Michelin Guide and Formula 1.
-- Prima Pavé Blanc de Blancs: a favourite of Michelin Guide restaurants.
-- So Jennie: keeps winning awards from leading international juries.
+### No awards section
+Free Spirit itself has not won awards; the awards in its product descriptions belong to the drinks
+(Noughty, French Bloom, Botaniets, Prima Pavé). So the home page has no awards strip. Product facts
+such as "Michelin Guide drinks partner" stay on the product cards, where the store itself states them.
 
 ## Reframing
 | Before | After | Why |
 |---|---|---|
 | A hero for one segment (hangovers) | 4 slides, one feeling each | Everyone sees themselves in the first 10 seconds |
 | "Alcohol-free" as a lack | "Kaikki maku. Nolla prosenttia." | You get everything you want and leave out one thing |
-| 17 € a bottle | "≈ 2,83 € / lasi" on wine and sparkling cards | Per-glass pricing makes premium feel small. It assumes 750 ml poured as 6 × 125 ml |
 | One long page with everything | A short landing page + 6 sub-pages | One job per page, less to scan, every CTA has a clear destination |
 | Generic founder line | The founder's own words on quality | Authority in her voice |
 
@@ -120,7 +115,6 @@ The bag and the language choice carry over between pages (localStorage).
 | Emotional contrast / future self | Hero slide "Hyvä ilta. Parempi aamu." |
 | Self-identification / inclusion | "Kaikki mukaan." slide and the "Miksi alkoholiton?" photos |
 | Seasonal relevance | Christmas slide, gift countdown, sauna and celebration tiles |
-| Price reframing | "≈ x € / lasi" on 750 ml wines and sparkling wines |
 | Social proof | 50 000+ customers, Bestseller labels, the Suosituimmat rail |
 | Authority | Top restaurants, Michelin Guide partner (French Bloom), press marquee, founder quote |
 | Choice simplification + commitment | 3-question drink finder → 3 picks → "Lisää kaikki koriin"; catalogue shows 8 first |
@@ -143,6 +137,5 @@ The bag and the language choice carry over between pages (localStorage).
 - [ ] Lifestyle photos are AI concept images: the earlier sample plus new ones for the Christmas, inclusion,
       sauna and celebration photos (`assets/xmas|together|expecting|sauna-winter|nye.webp`). Replace them with a real shoot
       before launch. Product and store images belong to Free Spirit.
-- [ ] Confirm every per-glass bottle is 750 ml (So Jennie included). The calculation is in `perGlass()` in `js/app.js`.
 - [ ] Get Jenny Rostain's approval to use her quote on the homepage, and for the English translation.
 - [ ] Confirm the wording of the "Yksinoikeudella" pillar (exclusive rights) with the client.
