@@ -1,0 +1,25 @@
+To: contact@freespiritdrink.com
+Subject: Free Spirit: a redesigned home page, already built
+Attach: Free_Spirit_Audit_and_Redesign_Concept.pdf
+
+Hei Free Spirit team,
+
+I'm Abraham. I've been looking closely at freespiritdrink.com, and I think a few changes could turn more of your visitors into buyers, especially from ads and on phones. Instead of just describing them, I built a working redesign concept of your home page.
+
+The short version, measured on your home page today:
+
+- No products or prices on the home page. Visitors need at least two extra clicks before they can buy. The concept shows 35 products with prices and a one-tap add-to-bag button.
+- About 64 menu links, with several repeated. The concept uses seven clear menu items.
+- The newsletter gives no reason to join. The concept offers 10% off the first order plus an invitation to a free tasting in your Helsinki store, followed by four short emails.
+- An 8.6 MB page with 122 requests. The concept loads 3.4 MB with 62 requests, before further optimisation.
+
+It keeps your premium look, works in Finnish and English on phone and desktop, and uses only your own products, prices and offers. It also gives the tasting experience, which online-only shops can't copy, a much bigger role. Your WooCommerce store, checkout, payments and team stay exactly as they are.
+
+The attached PDF (5 pages) compares the current site with the concept side by side and proposes a simple 8-week test, measured on purchase conversion, add-to-cart rate and revenue per visit.
+
+Could we take 30 minutes next week? I'll walk you through the clickable concept on your own phone. If it isn't a fit, no hard feelings, and you're welcome to keep the audit.
+
+Ystävällisin terveisin,
+Abraham
+
+This is an independent proposal, not commissioned by Free Spirit. It is based on your public pages only.
