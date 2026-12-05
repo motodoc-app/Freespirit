@@ -94,6 +94,7 @@
   <div class="announce-track">
     <p class="announce-item is-on">Ilmainen toimitus yli 50 €. <a href="toimitus.html">Lue lisää</a></p>
     <p class="announce-item">Lahjakortti sähköpostiin 12 tunnissa. <a href="lahjat.html#lahjakortit">Osta lahjakortti</a></p>
+    <p class="announce-item">Maista koko valikoimaa Helsingissä. <a href="yhteystiedot.html#myymala">Löydä myymälä</a></p>
   </div>
 </div>`;
 

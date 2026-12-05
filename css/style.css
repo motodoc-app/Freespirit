@@ -87,8 +87,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-dark:hover { background: var(--deep-2); }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-light:hover { background: #e9e9e9; }
-.btn-line { box-shadow: inset 0 0 0 1.5px var(--line); }
-.btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-line { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-line:hover { background: var(--aqua-soft); }
 .btn-ghost-light { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); color: #fff; }
 .btn-ghost-light:hover { background: rgba(255,255,255,.12); }
 .btn-aqua { background: var(--aqua); color: var(--ink); }
@@ -99,6 +99,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .link-apple:hover { text-decoration: underline; }
 .link-apple.light { color: var(--aqua); }
 .link-u { text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+/* Bigger finger targets for small text links, without moving anything */
+.link-apple, .link-u, .c-line a, .announce-item a { padding-block: 10px; margin-block: -10px; }
 
 /* ---------- Top of page (Nike): utility bar, menu bar, message strip ---------- */
 .util { background: var(--grey); font-size: 12px; font-weight: 500; }
@@ -216,7 +218,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Controls: dots + arrows, bottom right */
 .hero-ctrl { position: absolute; right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); bottom: 40px; z-index: 3; display: flex; align-items: center; gap: 8px; }
 .hero-dots { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 12px; border-radius: var(--pill); background: rgba(0,0,0,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin-right: 4px; }
-.hero-dot { width: 22px; height: 22px; display: grid; place-items: center; }
+.hero-dot { width: 22px; height: 40px; display: grid; place-items: center; }
 .hero-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); transition: background .3s, transform .3s var(--ease); }
 .hero-dot:hover::before { background: #fff; }
 .hero-dot.is-on::before { background: #fff; transform: scale(1.45); }
@@ -474,11 +476,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reason h3 { position: absolute; left: clamp(18px, 2vw, 28px); bottom: clamp(16px, 2vw, 26px); margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.2vw, 52px); line-height: 1; }
 
 /* ---------- Brand band: what Free Spirit stands for ---------- */
-.brand-band { background: var(--deep); color: #fff; padding: clamp(64px, 9vw, 128px) 0; overflow: hidden; }
+.brand-band, .visit-band { background: var(--deep); color: #fff; padding: clamp(64px, 9vw, 128px) 0; overflow: hidden; }
 .brand-top { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 88px); align-items: center; }
 .brand-zero { font-family: var(--display); font-size: clamp(150px, 22vw, 340px); line-height: .8; padding-top: .08em; color: transparent; -webkit-text-stroke: 2px var(--aqua); letter-spacing: -.01em; }
-.brand-band .eyebrow { color: var(--aqua); }
+.brand-band .eyebrow, .visit-band .eyebrow { color: var(--aqua); }
 .brand-band .lede { color: #cfe3e3; margin-top: 18px; max-width: 620px; }
+.visit-band .lede { color: #cfe3e3; margin-top: 18px; max-width: 560px; }
+.visit-line { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 15px; color: #fff; }
+.visit-line svg { width: 18px; height: 18px; color: var(--aqua); flex: none; }
+.visit-band .slide-ctas { margin-top: 28px; }
+/* Beyond the bottle: black-and-white photos, big words, an underlined link */
+.beyond .door { min-height: 460px; }
+.beyond .door img { filter: grayscale(1); }
+.beyond .door::before { background: linear-gradient(0deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.05) 75%); }
+.beyond .door h3.display { font-size: clamp(26px, 2.5vw, 38px); margin-bottom: 18px; max-width: 14em; }
+.door-link { display: inline-block; font-size: 16px; font-weight: 500; padding-bottom: 6px; border-bottom: 1.5px solid #fff; }
+/* Home story */
+.home-story .story img { aspect-ratio: 1 / 1; }
+.home-story .lede { margin-top: 18px; }
+
 .pillars { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; }
 .pillars li::before { content: "✓"; color: var(--aqua); margin-right: 8px; }
 
@@ -716,7 +732,7 @@ a.ecard:hover img { transform: scale(1.04); }
   .menu-btn { display: grid; }
   .header-in { grid-template-columns: auto 1fr; }
   .header-tools { gap: 2px; }
-  .header-tools .lang button { min-width: 34px; padding: 0 8px; }
+  .header-tools .lang button { min-width: 38px; height: 36px; padding: 0 8px; }
   .search { display: none; }
   .rail-products { grid-auto-columns: calc((100% - 24px) / 2.3); }
   .ticker-rail .ticker-track > * { width: 40vw; }
@@ -768,8 +784,11 @@ a.ecard:hover img { transform: scale(1.04); }
   .hero-ctrl { right: var(--gutter); bottom: 22px; gap: 2px; }
   .hero-arrow { display: none; }
   .hero-dots { height: 40px; padding: 0 8px; margin-right: 0; }
-  .doors { grid-template-columns: 1fr; }
-  .doors .door, .doors .door:last-child { min-height: 0; aspect-ratio: 4 / 5; grid-column: auto; }
+  /* Doors swipe sideways on phones (like the pairs row) instead of stacking three tall cards */
+  .doors { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
+  .doors::-webkit-scrollbar { display: none; }
+  .doors .door, .doors .door:last-child, .beyond .door { min-height: 0; aspect-ratio: 4 / 5; grid-column: auto; scroll-snap-align: start; }
+  .beyond .door h3.display { font-size: 24px; }
   .pairs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; grid-auto-rows: auto; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
   .pairs::-webkit-scrollbar { display: none; }
   .pair, .pair.big { grid-column: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; }
@@ -829,17 +848,22 @@ a.ecard:hover img { transform: scale(1.04); }
   .visit-card { min-height: 440px; }
   .b2b-in { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  /* Room under the footer for the fixed bottom bar; footer links get finger-sized rows */
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .footer ul { gap: 0; }
+  .footer ul a { display: inline-block; padding: 9px 0; }
   .sec-head { flex-wrap: wrap; }
   .mbar {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 -1px 0 var(--line);
+    background: #fff; box-shadow: 0 -1px 0 var(--line), 0 -6px 18px rgba(0,0,0,.08);
     transform: translateY(110%); transition: transform .4s var(--ease);
   }
   .mbar.is-on { transform: none; }
   .mbar .btn { flex: 1; height: 46px; }
+  .mbar .btn-line { background: var(--aqua); box-shadow: none; color: var(--ink); }
   .toast { bottom: 84px; }
   .club form { flex-direction: column; border-radius: 20px; }
-  .club input { height: 48px; }
+  .club input { flex: none; height: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
