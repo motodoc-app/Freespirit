@@ -55,6 +55,9 @@
       </div>
     </article>
   </div>
+  <!-- Phones: arrows on the photo's left and right edges (the row below has no room) -->
+  <button class="hero-side prev" data-hero-dir="-1" aria-label="Edellinen dia"><svg><use href="#i-left"/></svg></button>
+  <button class="hero-side next" data-hero-dir="1" aria-label="Seuraava dia"><svg><use href="#i-right"/></svg></button>
   <div class="hero-ctrl">
     <div class="hero-dots" id="heroDots" role="group" aria-label="Valitse dia">
       <button class="hero-dot is-on" data-go-slide="0" aria-current="true"></button>
@@ -171,8 +174,8 @@
 
 <!-- Come & taste: the whole range is open to taste in the Helsinki store -->
 <section class="visit-band" aria-labelledby="h-taste">
-  <div class="wrap brand-top">
-    <div class="brand-zero" aria-hidden="true">0%</div>
+  <div class="visit-media"><img src="assets/come-taste.webp" alt="Myyjä kaataa maistiaisia asiakkaille myymälän tiskillä" loading="lazy"></div>
+  <div class="visit-copy">
     <div class="reveal">
       <p class="eyebrow">Tule maistamaan</p>
       <h2 class="display d-l" id="h-taste">Maista koko<br>valikoimaa.</h2>

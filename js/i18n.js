@@ -370,6 +370,7 @@ FS.EN = {
     "Mies maistaa punaviiniä": "A man tasting red wine",
     "Free Spiritin perustaja": "Free Spirit’s founder",
     "Free Spiritin perustaja Jenny Rostain": "Free Spirit founder Jenny Rostain",
+    "Myyjä kaataa maistiaisia asiakkaille myymälän tiskillä": "A shop assistant pours tastes for customers at the store counter",
     "Sähköpostiosoite": "Email address",
     "Sulje": "Close",
     "Juomat": "Drinks",
