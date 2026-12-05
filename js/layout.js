@@ -172,6 +172,39 @@
   <button class="btn btn-dark" id="mbarCart">Ostoskori</button>
 </div>
 
+<!-- Welcome offer [reciprocity + loss aversion]: 10 % + free tasting invite, once per visitor -->
+<button class="wl-teaser" id="wlTeaser" hidden><span>−10 % ja ilmainen maistelu</span><svg><use href="#i-right"/></svg></button>
+<div class="wl" id="welcome" hidden>
+  <div class="wl-scrim" data-wl-close></div>
+  <div class="wl-card" role="dialog" aria-modal="true" aria-labelledby="wlH">
+    <button class="wl-x" data-wl-close aria-label="Sulje"><svg><use href="#i-x"/></svg></button>
+    <div class="wl-media"><img src="assets/come-taste.webp" alt="" loading="lazy"></div>
+    <div class="wl-body">
+      <div class="wl-ask">
+        <p class="eyebrow">Tervetuloa</p>
+        <h2 class="wl-h" id="wlH">10 % ensimmäisestä tilauksesta.</h2>
+        <p class="wl-sub">Ja kutsu ilmaiseen maisteluun Helsingin myymäläämme.</p>
+        <form id="wlForm" novalidate>
+          <label class="sr-only" for="wlName"><span>Etunimi</span></label>
+          <input id="wlName" type="text" placeholder="Etunimi" autocomplete="given-name">
+          <label class="sr-only" for="wlEmail"><span>Sähköposti</span></label>
+          <input id="wlEmail" type="email" placeholder="Sähköpostiosoite" autocomplete="email" required>
+          <label class="wl-consent"><input type="checkbox" id="wlConsent"><span>Haluan uutiskirjeen ja tarjouksia. Voin perua milloin vain.</span></label>
+          <button class="btn btn-dark btn-block" type="submit">Lähetä koodini</button>
+          <p class="wl-err" id="wlErr" role="alert"></p>
+        </form>
+        <button class="wl-no" data-wl-close>Ei kiitos</button>
+      </div>
+      <div class="wl-done" hidden>
+        <p class="eyebrow">Koodisi</p>
+        <p class="wl-code">TERVETULOA10</p>
+        <p class="wl-sub">Voimassa 7 päivää. Lähetimme koodin ja maistelukutsun myös sähköpostiisi.</p>
+        <a class="btn btn-dark btn-block" href="juomat.html">Aloita ostokset</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
   document.currentScript.insertAdjacentHTML("beforebegin", top);

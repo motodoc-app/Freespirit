@@ -668,6 +668,30 @@ html[lang="fi"] .story-h { font-size: min(76px, 7.8cqi); }
 /* ---------- Mobile sticky CTA ---------- */
 .mbar { display: none; }
 
+/* Welcome offer */
+.wl { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
+.wl[hidden] { display: none; }
+.wl-scrim { position: absolute; inset: 0; background: rgba(10,20,20,.5); opacity: 0; transition: opacity .25s; }
+.wl-card { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: #fff; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.3); opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .25s, transform .3s var(--ease); }
+.wl.is-on .wl-scrim { opacity: 1; }
+.wl.is-on .wl-card { opacity: 1; transform: none; }
+.wl-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; min-height: 100%; }
+.wl-body { padding: 44px 40px 32px; display: flex; flex-direction: column; justify-content: center; }
+.wl-h { margin: 6px 0 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+.wl-sub { margin: 10px 0 22px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+#wlForm { display: grid; gap: 10px; }
+#wlForm input[type="text"], #wlForm input[type="email"] { height: 50px; padding: 0 16px; border: 1px solid #cfcfcf; border-radius: 6px; font: inherit; font-size: 16px; }
+#wlForm input:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: transparent; }
+.wl-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.4; margin: 4px 0 6px; cursor: pointer; }
+.wl-consent input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ink); }
+.wl-err { margin: 0; min-height: 1.2em; font-size: 14px; color: #b3261e; }
+.wl-no { align-self: center; margin-top: 4px; padding: 10px 12px; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.wl-x { position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); }
+.wl-x svg { width: 20px; height: 20px; }
+.wl-code { margin: 8px 0 0; padding: 16px; text-align: center; font-size: 26px; font-weight: 700; letter-spacing: .12em; border: 1.5px dashed var(--ink); border-radius: 6px; }
+.wl-done .btn { margin-top: 4px; }
+.wl-teaser { display: none; }
+
 /* ---------- Mobile nav ---------- */
 .mnav { position: fixed; inset: 0; background: #fff; z-index: 110; transform: translateX(100%); transition: transform .45s var(--ease); display: flex; flex-direction: column; padding: 18px 24px; overflow-y: auto; }
 .mnav.is-on { transform: none; }
@@ -947,6 +971,14 @@ a.ecard:hover img { transform: scale(1.04); }
   .mbar .btn { flex: 1; height: 46px; }
   .mbar .btn-line { background: var(--aqua); box-shadow: none; color: var(--ink); }
   .toast { bottom: 84px; }
+  /* Welcome offer on phones: a slim bar above the bottom buttons, then a bottom sheet */
+  .wl-teaser:not([hidden]) { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px 0 20px; border-radius: var(--pill); background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: translateY(20px); opacity: 0; transition: transform .3s var(--ease), opacity .3s; }
+  .wl-teaser.is-on { transform: none; opacity: 1; }
+  .wl-teaser svg { width: 18px; height: 18px; }
+  .wl { place-items: end stretch; padding: 0; }
+  .wl-card { grid-template-columns: 1fr; width: 100%; max-height: 92svh; border-radius: 16px 16px 0 0; transform: translateY(40px); }
+  .wl-media { display: none; }
+  .wl-body { padding: 32px var(--gutter) calc(20px + env(safe-area-inset-bottom)); }
   .club form { flex-direction: column; border-radius: 20px; }
   .club input { flex: none; height: 48px; }
 }

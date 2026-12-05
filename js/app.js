@@ -529,6 +529,64 @@
     $("#clubMsg").textContent = ok ? t("clubOk") : t("clubBad");
     if (ok) track("sign_up", {});
   });
+  /* ================= Welcome offer [reciprocity + loss aversion] =================
+     Desktop: a modal after 30 s, at half the page, or when the pointer heads for the tabs.
+     Phones: a small bar above the bottom buttons (no full-screen pop-up, as Google advises); tapping it opens the sheet.
+     Shown once per visitor; "no thanks" rests it for 14 days; never during the cart or after joining.
+     Automated browsers skip the automatic trigger so tests and screenshots stay clean; ?wl=1 forces it. */
+  const wl = $("#welcome"), wlTeaser = $("#wlTeaser"), WLK = "fs_wl";
+  if (wl) {
+    const st = (() => { try { return JSON.parse(localStorage.getItem(WLK)) || {}; } catch { return {}; } })();
+    const save = o => { try { localStorage.setItem(WLK, JSON.stringify(Object.assign(st, o))); } catch {} };
+    const force = /[?&]wl=1\b/.test(location.search);
+    const rested = st.joined || (st.no && Date.now() - st.no < 14 * 864e5);
+    const phone = matchMedia("(max-width: 760px)").matches;
+    let shown = false, lastFocus = null;
+    const open = how => {
+      if (document.body.style.overflow === "hidden" && !force) return;   // cart or menu is open
+      lastFocus = document.activeElement; wl.hidden = false; wlTeaser.hidden = true;
+      requestAnimationFrame(() => wl.classList.add("is-on"));
+      document.body.style.overflow = "hidden"; $("#wlEmail").focus({ preventScroll: true });
+      track("welcome_open", { how });
+    };
+    const close = () => {
+      wl.classList.remove("is-on"); document.body.style.overflow = "";
+      setTimeout(() => { wl.hidden = true; }, 250);
+      if (!st.joined) save({ no: Date.now() });
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+    const trigger = how => {
+      if (shown) return; shown = true;
+      if (phone && !force) { wlTeaser.hidden = false; requestAnimationFrame(() => wlTeaser.classList.add("is-on")); track("welcome_teaser", { how }); }
+      else open(how);
+    };
+    if (force || (!rested && !navigator.webdriver)) {
+      if (force) setTimeout(() => trigger("forced"), 300);
+      setTimeout(() => trigger("time"), 30000);
+      addEventListener("scroll", () => { if (scrollY > (document.documentElement.scrollHeight - innerHeight) * .5) trigger("scroll"); }, { passive: true });
+      document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY < 8) trigger("exit"); });
+    }
+    wlTeaser.addEventListener("click", () => open("teaser"));
+    $$("[data-wl-close]", wl).forEach(b => b.addEventListener("click", close));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !wl.hidden) close(); });
+    wl.addEventListener("keydown", e => {
+      if (e.key === "Tab") {   // keep focus inside the dialog
+        const f = $$("button, input, a[href]", wl).filter(x => x.offsetParent);
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    $("#wlForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const ok = /\S+@\S+\.\S+/.test($("#wlEmail").value.trim()), consent = $("#wlConsent").checked;
+      $("#wlErr").textContent = !ok ? t("clubBad") : !consent ? t("wlConsent") : "";
+      if (!ok || !consent) return;
+      save({ joined: Date.now() }); track("sign_up", { source: "welcome" });
+      $(".wl-ask", wl).hidden = true; $(".wl-done", wl).hidden = false;
+      $(".wl-done .btn", wl).focus();
+    });
+  }
+
   // Contact, B2B and tasting forms: check required fields, then a demo confirmation (nothing is sent).
   $$("form.cform").forEach(f => f.addEventListener("submit", e => {
     e.preventDefault();
