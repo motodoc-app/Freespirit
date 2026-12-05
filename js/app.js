@@ -316,8 +316,8 @@
     const min = Math.floor(d / 6e4);
     if (xmasBadge) xmasBadge.textContent = days > 0 && days < 45 ? t("daysToXmas", days) : "";
     if (!countdown) return;
-    countdown.innerHTML = [[days, t("days")], [hrs, t("hours")], [min, t("min")]].map(([n, l]) => `<div><strong>${String(n).padStart(2, "0")}</strong><span>${l}</span></div>`).join("") +
-      `<div style="background:none;text-align:left;display:flex;align-items:center;font-size:14px;max-width:150px;line-height:1.3">${FS.XMAS_LAST_ORDER ? t("toLast") : t("toXmas")}</div>`;
+    countdown.innerHTML = `<p class="cd-k">${FS.XMAS_LAST_ORDER ? t("toLast") : t("toXmas")}</p><div class="cd-row">` +
+      [[days, t("days")], [hrs, t("hours")], [min, t("min")]].map(([n, l]) => `<div class="cd-u"><strong>${String(n).padStart(2, "0")}</strong><span>${l}</span></div>`).join("") + `</div>`;
   }
   setInterval(tick, 30000);
 

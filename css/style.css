@@ -450,21 +450,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .gift-media { position: relative; }
 .gift-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gift-copy { padding: clamp(40px, 6vw, 88px) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
-.countdown { display: flex; gap: 10px; margin: 26px 0 6px; }
-.countdown div { background: rgba(167,221,221,.12); border-radius: 14px; padding: 12px 14px; min-width: 78px; text-align: center; }
-.countdown strong { display: block; font-family: var(--display); font-size: 40px; line-height: 1; font-weight: 400; }
-.countdown span { font-size: 12px; opacity: .75; }
+/* Countdown: open numbers split by hairlines, no tiles */
+.countdown { margin: 30px 0 14px; }
+.cd-k { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--aqua); }
+.cd-row { display: flex; align-items: flex-end; }
+.cd-u { display: flex; align-items: baseline; gap: 8px; padding: 0 22px; border-left: 1px solid rgba(255,255,255,.22); }
+.cd-u:first-child { padding-left: 0; border-left: 0; }
+.cd-u strong { font-family: var(--display); font-size: 56px; line-height: .9; font-weight: 400; font-variant-numeric: tabular-nums; }
+.cd-u span { font-size: 14px; opacity: .75; }
 .gift-note { font-size: 14px; opacity: .8; margin: 0 0 22px; }
 .gift-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-.gift-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-.gc {
-  border-radius: 14px; padding: 16px; text-align: left; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18);
-  transition: background .2s, box-shadow .2s;
-}
-.gc:hover { background: rgba(255,255,255,.14); }
+/* Gift card amounts: pills, the chosen one filled white; "most popular" rides on its edge */
+.gift-cards { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 26px; }
+.gc { position: relative; height: 54px; min-width: 104px; padding: 0 26px; border-radius: var(--pill); color: #fff; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); transition: background .2s, color .2s, box-shadow .2s; }
+.gc:hover { box-shadow: inset 0 0 0 1.5px #fff; }
 .gc[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: none; }
-.gc strong { font-size: 24px; display: block; letter-spacing: -.02em; }
-.gc small { opacity: .75; font-size: 12px; }
+.gc strong { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.gc small { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 2px 9px; border-radius: var(--pill); background: var(--aqua); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.4; }
 
 /* ---------- Cocktails ---------- */
 .cocktail { background: var(--aqua-soft); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
@@ -880,10 +882,10 @@ a.ecard:hover img { transform: scale(1.04); }
   .tile { min-height: 520px; }
   .bundles { grid-template-columns: 1fr; }
   .gift-grid { grid-template-columns: minmax(0, 1fr); }
-  .gift-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .countdown { flex-wrap: wrap; gap: 8px; }
-  .countdown div { min-width: 60px; padding: 10px; }
-  .countdown strong { font-size: 32px; }
+  .gift-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .gc { min-width: 0; padding: 0 8px; }
+  .cd-u { padding: 0 16px; gap: 6px; }
+  .cd-u strong { font-size: 44px; }
   .visit { grid-template-columns: 1fr; }
   .visit-card { min-height: 440px; }
   .b2b-in { grid-template-columns: 1fr; }
@@ -926,4 +928,7 @@ a.ecard:hover img { transform: scale(1.04); }
   .hero-arrow, .hero-pause { width: 42px; height: 42px; }
   .slide-ctas .btn { padding: 0 16px; font-size: 14px; }
   .header-tools .lang button { min-width: 34px; padding: 0 6px; }
+  .cd-u { padding: 0 11px; gap: 4px; }
+  .cd-u strong { font-size: 38px; }
+  .cd-u span { font-size: 13px; }
 }
