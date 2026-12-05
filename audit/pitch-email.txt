@@ -9,7 +9,7 @@ Following our conversation yesterday, rather than telling you what we could do d
 Your current website sells through logic. Our redesign sells through emotion while simplifying the purchasing experience.
 
 Explore the redesign here:
-https://claude.ai/artifact/TJBoqVMomWX5GPbXVg8nys
+https://rad-syrniki-b850ef.netlify.app
 
 I've attached a short comparison explaining our approach.
 
