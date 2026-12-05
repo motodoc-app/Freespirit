@@ -73,7 +73,7 @@ The bag and the language choice carry over between pages (localStorage).
    - "Hyvä ilta. Parempi aamu." as a before / after split: Saturday night next to Sunday morning
    Dots and left / right arrows bottom right on the same row as the button (dots and pause only on phones), a small pause button, swipe and arrow keys, a new slide every 6 s,
    and no autoplay with `prefers-reduced-motion`.
-2. **Social proof line.** One row that drifts slowly left to right; it can be dragged, swiped or wheeled by hand.
+2. **Social proof line.** Four facts that stand still: 50 000+ asiakasta, Pohjoismaiden suurin valikoima, ilmainen toimitus yli 50 €, myymälä Helsingissä (2 × 2 on tablet and phone).
 3. **Bestsellers.** The product row drifts slowly left to right like the other strips; it pauses on hover,
    and the arrows, drag and swipe still move it by hand. Every card stays clickable.
 4. **"Miksi alkoholiton?"** Six photos, one word each; each opens the shop already filtered.
