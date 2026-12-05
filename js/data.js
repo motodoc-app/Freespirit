@@ -37,7 +37,7 @@ FS.products = [
     note: "Kuiva italialainen rosé. Punaherukkaa ja kukkaisuutta.", flag: "Suosittu",
     taste: ["fruity", "dry"], moment: ["celebrate", "self", "sauna"], style: "bubbles", rank: 3 },
   { id: 7048, brand: "French Bloom", name: "L’Extra Brut", type: "Kuohuviini · 0 g/l sokeria", cat: "kuohuviinit", price: 39, slug: "french-bloom-lextra-brut-alkoholiton-kuohuviini",
-    note: "Blanc de Blancs ilman sokeria. Samppanjan ystäville.", flag: "Michelin Guiden juomapartneri",
+    note: "Blanc de Blancs ilman sokeria. Samppanjan ystäville.",
     taste: ["dry", "fresh"], moment: ["celebrate", "gift"], style: "bubbles", rank: 5 },
   { id: 6071, brand: "French Bloom", name: "Le Rosé", type: "Roséekuohuviini", cat: "kuohuviinit", price: 29, slug: "french-bloom-le-rose-alkoholiton-kuohuviini",
     note: "Palkittu. Mineraalinen, raikas ja kevyen täyteläinen.", flag: "Palkittu",
@@ -93,7 +93,7 @@ FS.products = [
   { id: 8293, brand: "Lahja", name: "Bestseller-kuohuviinit lahjapakkauksessa", type: "Prima Pavé + French Bloom", cat: "lahjat", price: 65, slug: "alkoholiton-joululahja-bestseller-kuohuviinit-prima-pave-ja-french-bloom",
     note: "Kaksi suosikkia rusetilla.", taste: ["dry"], moment: ["gift", "celebrate"], style: "bubbles", bundle: true, rank: 25 },
   { id: 8523, brand: "Lahja", name: "French Bloom Le Blanc lahjapakkauksessa", type: "1 pullo + lahjapakkaus", cat: "lahjat", price: 27, slug: "alkoholiton-joululahja-bestseller-kuohuviini-lll-french-bloom-blanc-750-ml",
-    note: "Michelin Guiden ja F1:n virallinen alkoholiton juomapartneri.", taste: ["dry"], moment: ["gift"], style: "bubbles", bundle: true, rank: 26 },
+    note: "Ranskalaista alkoholitonta kuohuvaa valmiiksi lahjapakattuna.", taste: ["dry"], moment: ["gift"], style: "bubbles", bundle: true, rank: 26 },
 
   // ---------- Small formats (used by the free-shipping gap closer) ----------
   { id: 9668, brand: "Prima Pavé", name: "Rosé Brut 200 ml", type: "Minipullo", cat: "mini", price: 9, slug: "prima-pave-rose-brut-alkoholiton-kuohuviini-200-ml", img: 6086, mini: true, taste: ["fruity"], moment: [], style: "bubbles", rank: 90 },

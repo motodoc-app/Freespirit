@@ -114,7 +114,7 @@
       <button class="round" data-rail="railBest" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
     </div>
   </div>
-  <div class="rail rail-products ticker-rail" id="railBest" data-ticker data-speed="32" data-live><div class="ticker-track"></div></div>
+  <div class="rail rail-products ticker-rail" id="railBest" data-ticker data-speed="44" data-dir="right" data-live><div class="ticker-track"></div></div>
 </section>
 
 <!-- Your reason: photo + one word, each opens the shop already filtered -->
@@ -136,24 +136,26 @@
 <section class="sec" style="padding-top:0" aria-labelledby="h-table">
   <div class="wrap">
     <div class="sec-head"><h2 class="h-sec" id="h-table">Valmiina pöytään</h2><a href="juomat.html" class="link-u">Katso kaikki</a></div>
-    <div class="pairs">
-      <article class="pair big">
+  </div>
+  <div class="ticker pairs-ticker" data-ticker data-speed="44" data-dir="right" data-live>
+    <div class="ticker-track">
+      <article class="pair">
         <img src="assets/dark-dinner.webp" alt="Ohne Kater Cuvée Rot illallispöydässä" loading="lazy">
         <div class="pair-copy"><p class="pair-k">Ohne Kater Cuvée Rot</p><h3>Myydyin punaviinimme.</h3><button class="btn btn-light btn-sm" data-add="6975">Osta – 17 €</button></div>
       </article>
-      <article class="pair ">
+      <article class="pair">
         <img src="assets/spritz-pool.webp" alt="Varvaglione Spritz uima-altaan reunalla" loading="lazy">
         <div class="pair-copy"><p class="pair-k">Spritz. Valmiina.</p><h3>Avaa. Kaada. Nauti.</h3><button class="btn btn-light btn-sm" data-add="6105">Osta – 15 €</button></div>
       </article>
-      <article class="pair ">
+      <article class="pair">
         <img src="assets/dark-primapave.webp" alt="Kaksi Prima Pavé -pulloa ja lasit" loading="lazy">
         <div class="pair-copy"><p class="pair-k">Prima Pavé Grand Cuvée</p><h3>Sommelierien suosikki.</h3><button class="btn btn-light btn-sm" data-add="6085">Osta – 26 €</button></div>
       </article>
-      <article class="pair ">
+      <article class="pair">
         <img src="assets/rebels-snow.webp" alt="Rebels-pullo lumessa" loading="lazy">
         <div class="pair-copy"><p class="pair-k">Rebels 0.0% Malt Blend</p><h3>Tammi, vanilja, lämpö.</h3><button class="btn btn-light btn-sm" data-add="6090">Osta – 35 €</button></div>
       </article>
-      <article class="pair ">
+      <article class="pair">
         <img src="assets/saicho-forest.webp" alt="Saicho-pullot metsässä" loading="lazy">
         <div class="pair-copy"><p class="pair-k">Saicho Hojicha</p><h3>Kuohuva tee ruoalle.</h3><button class="btn btn-light btn-sm" data-add="6093">Osta – 23 €</button></div>
       </article>
@@ -161,15 +163,17 @@
   </div>
 </section>
 
-<!-- Spotlight: French Bloom -->
-<section class="spot alt reveal" aria-labelledby="h-fb">
-  <div class="wrap">
-    <p class="eyebrow">Michelin Guiden juomakumppani</p>
-    <h2 class="h-apple" id="h-fb">French Bloom.</h2>
-    <p class="lede">Ranskalaista kuohuvaa. 0,0 %.</p>
-    <div class="spot-ctas"><button class="btn btn-dark" data-add="7048">Osta – 39 €</button></div>
+<!-- Spotlight: French Bloom Le Blanc, words on the photo (right on wide screens, above the bottle on phones) -->
+<section class="fb-spot" aria-labelledby="h-fb">
+  <picture><source media="(max-width:760px)" srcset="assets/m/splash.webp"><img src="assets/splash-wide.webp" alt="French Bloom Le Blanc -pullo vesiroiskeessa" loading="lazy"></picture>
+  <div class="wrap fb-copy">
+    <div class="fb-in reveal">
+      <p class="eyebrow">Joulun lahjavinkki</p>
+      <h2 class="h-apple" id="h-fb">French Bloom.</h2>
+      <p class="lede">Ranskalaista kuohuvaa. 0,0 %. Valmiiksi lahjapakattuna.</p>
+      <div class="spot-ctas"><button class="btn btn-dark" data-add="8523">Osta – 27 €</button><a class="link-u" href="juomat.html?q=French%20Bloom">Kaikki French Bloomit</a></div>
+    </div>
   </div>
-  <div class="spot-media"><img src="assets/splash-wide.webp" alt="French Bloom -kuohuviinipullo" loading="lazy"></div>
 </section>
 
 <!-- Come & taste: the whole range is open to taste in the Helsinki store -->
@@ -255,10 +259,10 @@
   <div class="wrap story">
     <img src="assets/founder.webp" alt="Free Spiritin perustaja Jenny Rostain" loading="lazy" class="reveal">
     <div class="reveal">
-      <p class="eyebrow">Tarinamme</p>
-      <h2 class="display d-l" id="h-story">Anteeksipyytelemättä<br>alkoholiton.</h2>
-      <p class="lede">Jenny Rostainin perustama Free Spirit tuo premium-alkoholittomat juomat pöytään hyvän ruoan ja hyvän seuran rinnalle.</p>
-      <p class="story-link"><a class="link-apple" href="tarina.html">Lue tarinamme ›</a></p>
+      <p class="story-k">Tarinamme</p>
+      <h2 class="story-h" id="h-story">Anteeksipyytelemättä<br>alkoholiton.</h2>
+      <p class="story-p">Jenny Rostainin perustama Free Spirit tuo premium-alkoholittomat juomat pöytään hyvän ruoan ja hyvän seuran rinnalle.</p>
+      <a class="story-more" href="tarina.html">Lue tarinamme</a>
     </div>
   </div>
 </section>

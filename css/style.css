@@ -258,9 +258,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .proof svg { width: 22px; height: 22px; color: var(--deep); flex: none; }
 
 /* ---------- Wine in its setting ---------- */
-.pairs { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(300px, 26vw); gap: 12px; }
 .pair { position: relative; overflow: hidden; border-radius: 4px; color: #fff; display: flex; align-items: flex-end; isolation: isolate; }
-.pair.big { grid-column: span 2; }
+/* The pairs row drifts like the bestsellers: equal portrait cards */
+.pairs-ticker .ticker-track > .pair { flex: none; width: clamp(300px, 30vw, 460px); aspect-ratio: 4 / 5; margin-right: 12px; }
 .pair img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
 .pair:hover img { transform: scale(1.03); }
 .pair::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.18) 30%, rgba(0,0,0,0) 50%); }
@@ -361,6 +361,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .grid-more { display: flex; justify-content: center; margin-top: 40px; }
 
 /* ---------- Apple spotlight ---------- */
+/* French Bloom: full-width photo, words in the calm water on the right */
+.fb-spot { position: relative; overflow: hidden; background: #a6d9da; min-height: clamp(480px, 44vw, 680px); display: flex; align-items: center; }
+.fb-spot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 78%; }
+.fb-copy { position: relative; z-index: 1; display: flex; justify-content: flex-end; width: 100%; }
+.fb-in { width: min(46%, 540px); }
+.fb-spot .eyebrow { font-size: 17px; font-weight: 600; color: var(--deep); }
+.fb-spot .h-apple + .lede { margin-top: 10px; color: var(--ink); }
+.fb-spot .spot-ctas { justify-content: flex-start; gap: 20px; }
 .spot { background: #fff; text-align: center; padding-top: clamp(56px, 7vw, 96px); overflow: hidden; }
 .spot.alt { background: var(--aqua-soft); }
 .spot .eyebrow { font-size: 17px; color: var(--teal-text); font-weight: 600; }
@@ -498,8 +506,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .beyond .door h3.display { font-size: clamp(26px, 2.5vw, 38px); margin-bottom: 18px; max-width: 14em; }
 .door-link { display: inline-block; font-size: 16px; font-weight: 500; padding-bottom: 6px; border-bottom: 1.5px solid #fff; }
 /* Home story */
-.home-story .story img { aspect-ratio: 1 / 1; }
-.home-story .lede { margin-top: 18px; }
+/* Home story: cream ground, square photo, serif headline (like the logo), underlined link */
+.home-story { background: #f8f5ef; }
+.home-story .story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 7vw, 120px); }
+.home-story .story img { aspect-ratio: 1 / 1; border-radius: 0; }
+.story-k { margin: 0 0 22px; font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.home-story .story > div { container-type: inline-size; }
+/* Headline scales with its column so the longest word always fits (Finnish word is longer) */
+.story-h { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase; font-size: min(84px, 9.7cqi); line-height: 1.02; letter-spacing: -.02em; color: var(--ink); }
+.story-p { margin: 26px 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.6; color: var(--ink); max-width: 40em; }
+html[lang="fi"] .story-h { font-size: min(76px, 7.8cqi); }
+.story-more { display: inline-block; margin-top: 28px; padding: 10px 0 8px; font-size: 18px; color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+.story-more:hover { color: var(--teal-text); border-color: var(--teal-text); }
 
 .pillars { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; }
 .pillars li::before { content: "✓"; color: var(--aqua); margin-right: 8px; }
@@ -748,8 +766,7 @@ a.ecard:hover img { transform: scale(1.04); }
   .visit-media { min-height: 420px; }
   .doors { grid-template-columns: 1fr 1fr; }
   .doors .door:last-child { grid-column: 1 / -1; min-height: 440px; }
-  .pairs { grid-template-columns: 1fr 1fr; grid-auto-rows: 340px; }
-  .pair.big { grid-column: 1 / -1; }
+  .pairs-ticker .ticker-track > .pair { width: 42vw; }
   .cocktail-grid { grid-template-columns: repeat(3, 1fr); }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts > div { justify-content: flex-start; }
@@ -800,9 +817,7 @@ a.ecard:hover img { transform: scale(1.04); }
   .doors::-webkit-scrollbar { display: none; }
   .doors .door, .doors .door:last-child, .beyond .door { min-height: 0; aspect-ratio: 4 / 5; grid-column: auto; scroll-snap-align: start; }
   .beyond .door h3.display { font-size: 24px; }
-  .pairs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; grid-auto-rows: auto; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
-  .pairs::-webkit-scrollbar { display: none; }
-  .pair, .pair.big { grid-column: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .pairs-ticker .ticker-track > .pair { width: 78vw; margin-right: 8px; }
   .fopts, .fopts[data-n="4"] { grid-template-columns: 1fr 1fr; gap: 8px; }
   .fopt-body { padding: 10px 12px 12px; }
   .fopt b { font-size: 15px; }
@@ -839,6 +854,12 @@ a.ecard:hover img { transform: scale(1.04); }
   .reason-grid { grid-auto-columns: 62%; gap: 8px; }
   .brand-top { grid-template-columns: 1fr; }
   .visit-band { grid-template-columns: 1fr; }
+  .home-story .story { grid-template-columns: 1fr; gap: 28px; }
+  .story-k { margin-bottom: 14px; }
+  .fb-spot { min-height: 0; aspect-ratio: 3 / 5; max-height: 720px; align-items: flex-start; }
+  .fb-spot img { object-position: 50% 100%; }
+  .fb-in { width: 100%; text-align: center; padding-top: 44px; }
+  .fb-spot .spot-ctas { justify-content: center; }
   .visit-media { min-height: 0; aspect-ratio: 4 / 3; }
   .visit-copy { padding: 36px var(--gutter) 48px; }
   .brand-zero { font-size: 40vw; }
@@ -900,4 +921,5 @@ a.ecard:hover img { transform: scale(1.04); }
   .hero-dot { width: 18px; }
   .hero-pause { width: 32px; }
   .slide-ctas .btn { padding: 0 16px; font-size: 14px; }
+  .header-tools .lang button { min-width: 34px; padding: 0 6px; }
 }
