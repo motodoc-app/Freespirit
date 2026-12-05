@@ -1,25 +1,19 @@
-To: contact@freespiritdrink.com
-Subject: Free Spirit: a redesigned home page, already built
-Attach: Free_Spirit_Audit_and_Redesign_Concept.pdf
+To: Jenny
+Subject: Your website, redesigned
+Attach: Free_Spirit_Website_Comparison.pdf
 
-Hei Free Spirit team,
+Hi Jenny,
 
-I'm Abraham. I've been looking closely at freespiritdrink.com, and I think a few changes could turn more of your visitors into buyers, especially from ads and on phones. Instead of just describing them, I built a working redesign concept of your home page.
+Following our conversation yesterday, rather than telling you what we could do differently, we decided to show you.
 
-The short version, measured on your home page today:
+Your current website sells through logic. Our redesign sells through emotion while simplifying the purchasing experience.
 
-- No products or prices on the home page. Visitors need at least two extra clicks before they can buy. The concept shows 35 products with prices and a one-tap add-to-bag button.
-- About 64 menu links, with several repeated. The concept uses seven clear menu items.
-- The newsletter gives no reason to join. The concept offers 10% off the first order plus an invitation to a free tasting in your Helsinki store, followed by four short emails.
-- An 8.6 MB page with 122 requests. The concept loads 3.4 MB with 62 requests, before further optimisation.
+Explore the redesign here:
+https://claude.ai/artifact/TJBoqVMomWX5GPbXVg8nys
 
-It keeps your premium look, works in Finnish and English on phone and desktop, and uses only your own products, prices and offers. It also gives the tasting experience, which online-only shops can't copy, a much bigger role. Your WooCommerce store, checkout, payments and team stay exactly as they are.
+I've attached a one-page comparison explaining our approach.
 
-The attached PDF (5 pages) compares the current site with the concept side by side and proposes a simple 8-week test, measured on purchase conversion, add-to-cart rate and revenue per visit.
+We would love to walk you and your internal team through the concept in a quick 15-minute meeting.
 
-Could we take 30 minutes next week? I'll walk you through the clickable concept on your own phone. If it isn't a fit, no hard feelings, and you're welcome to keep the audit.
-
-Ystävällisin terveisin,
+Best regards,
 Abraham
-
-This is an independent proposal, not commissioned by Free Spirit. It is based on your public pages only.
