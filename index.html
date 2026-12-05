@@ -55,19 +55,18 @@
       </div>
     </article>
   </div>
-  <!-- Phones: arrows on the photo's left and right edges (the row below has no room) -->
-  <button class="hero-side prev" data-hero-dir="-1" aria-label="Edellinen dia"><svg><use href="#i-left"/></svg></button>
-  <button class="hero-side next" data-hero-dir="1" aria-label="Seuraava dia"><svg><use href="#i-right"/></svg></button>
+  <!-- Controls: counter left, dots centred, pause + back/next on the right -->
+  <p class="hero-count" aria-hidden="true"><span id="heroNum">01</span> / 04</p>
+  <div class="hero-dots" id="heroDots" role="group" aria-label="Valitse dia">
+    <button class="hero-dot is-on" data-go-slide="0" aria-current="true"></button>
+    <button class="hero-dot" data-go-slide="1"></button>
+    <button class="hero-dot" data-go-slide="2"></button>
+    <button class="hero-dot" data-go-slide="3"></button>
+  </div>
   <div class="hero-ctrl">
-    <div class="hero-dots" id="heroDots" role="group" aria-label="Valitse dia">
-      <button class="hero-dot is-on" data-go-slide="0" aria-current="true"></button>
-      <button class="hero-dot" data-go-slide="1"></button>
-      <button class="hero-dot" data-go-slide="2"></button>
-      <button class="hero-dot" data-go-slide="3"></button>
-    </div>
+    <button class="hero-pause" id="heroPause" aria-label="Pysäytä diaesitys" aria-pressed="false"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
     <button class="hero-arrow" data-hero-dir="-1" aria-label="Edellinen dia"><svg><use href="#i-left"/></svg></button>
     <button class="hero-arrow" data-hero-dir="1" aria-label="Seuraava dia"><svg><use href="#i-right"/></svg></button>
-    <button class="hero-pause" id="heroPause" aria-label="Pysäytä diaesitys" aria-pressed="false"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
   </div>
 </section>
 

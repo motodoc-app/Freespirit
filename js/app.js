@@ -570,6 +570,7 @@
       cur = i;
       slides[cur].classList.add("is-on"); dots[cur].classList.add("is-on"); dots[cur].setAttribute("aria-current", "true");
       slides.forEach((s, k) => { s.inert = k !== cur; s.setAttribute("aria-hidden", String(k !== cur)); });
+      const num = $("#heroNum"); if (num) num.textContent = String(cur + 1).padStart(2, "0");
       track("hero_slide", { slide: cur + 1 });
     };
     slides.forEach((s, k) => { s.inert = k !== 0; s.setAttribute("aria-hidden", String(k !== 0)); });
@@ -577,7 +578,7 @@
     dots.forEach((b, k) => b.addEventListener("click", () => show(k)));
     $$("[data-hero-dir]", hero).forEach(b => b.addEventListener("click", () => show(cur + +b.dataset.heroDir)));
     pauseBtn.addEventListener("click", () => { userPaused = !userPaused; syncHero(); });
-    $$(".slide-copy, .panel-copy, .hero-ctrl", hero).forEach(el => {
+    $$(".slide-copy, .panel-copy, .hero-ctrl, .hero-dots", hero).forEach(el => {
       el.addEventListener("mouseenter", () => { hovering = true; syncHero(); });
       el.addEventListener("mouseleave", () => { hovering = false; syncHero(); });
     });
