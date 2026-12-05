@@ -67,14 +67,37 @@
   </div>
 </section>
 
-<!-- Social proof: four facts, standing still -->
-<section class="proof" aria-label="Miksi Free Spirit">
-  <ul class="wrap proof-row">
-      <li><svg><use href="#i-people"/></svg><span>50 000+ asiakasta</span></li>
-      <li><svg><use href="#i-star"/></svg><span>Pohjoismaiden suurin valikoima</span></li>
-      <li><svg><use href="#i-truck"/></svg><span>Ilmainen toimitus yli 50 €</span></li>
-      <li><svg><use href="#i-pin"/></svg><span>Myymälä Helsingissä</span></li>
-  </ul>
+<!-- Social proof (Shopify style): faces + rating + customers, left aligned; then the exclusive brands drifting right to left -->
+<section class="proof" aria-label="Asiakkaat ja tuottajat">
+  <div class="wrap rating">
+    <span class="avs" aria-hidden="true"><img src="assets/av1.webp" alt=""><img src="assets/av2.webp" alt=""><img src="assets/av3.webp" alt=""></span>
+    <div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p class="rating-score"><b>9,8/10</b> Woltissa · 50 000+ tyytyväistä asiakasta</p>
+    </div>
+  </div>
+  <div class="brands">
+    <p class="wrap brands-k">Yksinoikeudella</p>
+    <div class="ticker brand-ticker" data-ticker data-speed="30">
+      <ul class="ticker-track">
+      <li><img src="assets/brands/french-bloom.webp" alt="French Bloom" style="--h:56px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/niets.webp" alt="Niets Co." style="--h:30px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/noughty.webp" alt="Noughty" style="--h:36px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/prima-pave.webp" alt="Prima Pavé" style="--h:52px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/varvaglione.webp" alt="Varvaglione 1921" style="--h:34px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/so-jennie.webp" alt="So Jennie Paris" style="--h:50px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/sonrie.webp" alt="Sonríe" style="--h:24px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/rebels.webp" alt="Rebels 0.0%" style="--h:17px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/bella.webp" alt="Bella" style="--h:30px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/kuohu.webp" alt="Kuohu" style="--h:24px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/mejs.webp" alt="Mejs Die Weinspezialisten" style="--h:34px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/nett.webp" alt="Bergdolt-Reif & Nett" style="--h:52px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/beverfree.webp" alt="Beverfree" style="--h:28px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/winzer-krems.webp" alt="Winzer Krems" style="--h:36px" loading="lazy" draggable="false"></li>
+      <li><img src="assets/brands/arione.webp" alt="Arione" style="--h:28px" loading="lazy" draggable="false"></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- Bestsellers -->
@@ -87,7 +110,7 @@
       <button class="round" data-rail="railBest" data-dir="1" aria-label="Seuraava"><svg><use href="#i-right"/></svg></button>
     </div>
   </div>
-  <div class="rail rail-products ticker-rail" id="railBest" data-ticker data-speed="32" data-dir="right" data-live><div class="ticker-track"></div></div>
+  <div class="rail rail-products ticker-rail" id="railBest" data-ticker data-speed="32" data-live><div class="ticker-track"></div></div>
 </section>
 
 <!-- Your reason: photo + one word, each opens the shop already filtered -->

@@ -73,8 +73,14 @@ The bag and the language choice carry over between pages (localStorage).
    - "Hyvä ilta. Parempi aamu." as a before / after split: Saturday night next to Sunday morning
    Dots and left / right arrows bottom right on the same row as the button (dots and pause only on phones), a small pause button, swipe and arrow keys, a new slide every 6 s,
    and no autoplay with `prefers-reduced-motion`.
-2. **Social proof line.** Four facts that stand still: 50 000+ asiakasta, Pohjoismaiden suurin valikoima, ilmainen toimitus yli 50 €, myymälä Helsingissä (2 × 2 on tablet and phone).
-3. **Bestsellers.** The product row drifts slowly left to right like the other strips; it pauses on hover,
+2. **Social proof (Shopify style).** Left aligned: three round customer faces, five stars and
+   "9,8/10 Woltissa · 50 000+ tyytyväistä asiakasta". Under it, "Yksinoikeudella": the 15 exclusive producer logos
+   (French Bloom, Niets Co., Noughty, Prima Pavé, Varvaglione, So Jennie, Sonríe, Rebels 0.0%, Bella, Kuohu, Mejs, Nett,
+   Beverfree, Winzer Krems, Arione) drifting right to left; hover pauses, drag or swipe by hand.
+   - The score is Wolt's public rating (9.8/10 from about 20 ratings, Dec 2026). Swap in the Google rating if it has more reviews.
+   - The three faces are crops from the site's own lifestyle photos, as placeholders. Use real customers (with their permission) on the live site.
+   - The logos are cut from the store's own "Yksinoikeudella" logo wall image.
+3. **Bestsellers.** The product row drifts slowly right to left; it pauses on hover,
    and the arrows, drag and swipe still move it by hand. Every card stays clickable.
 4. **"Miksi alkoholiton?"** Six photos, one word each; each opens the shop already filtered.
 5. **"Valmiina pöytään."** Five photos of the bottles in their setting (dinner, pool, snow, forest). Nike tile type on the photo, bottom left: product name small, one line as the title, and a one-tap "Osta" button with the price.
