@@ -293,11 +293,6 @@
     }
     if (e.target.closest("[data-back]")) { step = Math.max(0, step - 1); renderQuiz(); }
     if (e.target.closest("[data-restart]")) { step = 0; Object.keys(ans).forEach(k => delete ans[k]); renderQuiz(); }
-    const set = e.target.closest("[data-add-set]");
-    if (set) {
-      set.dataset.addSet.split(",").forEach(id => add(id, 1, { silent: true }));
-      set.textContent = t("addedAll"); openCart();
-    }
   });
 
   /* ================= Gifts [CRO: honest urgency — real Christmas date + real 12 h e-gift card] ================= */
@@ -402,6 +397,12 @@
 
   /* ================= Global add-to-cart delegation ================= */
   document.addEventListener("click", e => {
+    const set = e.target.closest("[data-add-set]");
+    if (set) {
+      e.preventDefault();
+      set.dataset.addSet.split(",").forEach(id => add(id, 1, { silent: true }));
+      set.textContent = t("addedAll"); openCart(); return;
+    }
     const a = e.target.closest("[data-add]");
     if (a) {
       e.preventDefault(); e.stopPropagation();
